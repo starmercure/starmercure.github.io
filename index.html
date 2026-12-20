@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>K's System Group — Verification Integrity for Safety-Critical Systems</title>
-<meta name="description" content="K's System Group (K's System Co., Ltd. × AKEMI LABO Inc.): an independent integrity layer that observes, verifies and proves the decisions of safety-critical systems. Kyoto / Paris-Saclay / Los Angeles.">
+<meta name="description" content="K's System Group (K's System Inc. × AKEMI LABO Inc.): an independent integrity layer that observes, verifies and proves the decisions of safety-critical systems. Kyoto / Paris-Saclay / Los Angeles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -144,12 +144,12 @@
     <div class="seal">完全<br>検証</div>
     <div class="group-en">K's System Group</div>
     <div class="group-jp">ケーズシステムグループ</div>
-    <div class="joint">K'S SYSTEM CO., LTD. × AKEMI LABO INC. — A JOINT RESEARCH &amp; DEVELOPMENT GROUP</div>
+    <div class="joint">K'S SYSTEM INC. × AKEMI LABO INC. — A JOINT RESEARCH &amp; DEVELOPMENT GROUP</div>
     <div class="papertitle">Verification Integrity for Safety-Critical Systems:<br>An Independent Integrity Layer That Observes, Verifies, and Proves the Decisions of Certified Systems</div>
     <div class="authors">Taku Tanaka<sup>1</sup>, Keiko Tanaka<sup>2</sup>, and Akemi Takahashi<sup>3</sup></div>
     <div class="affil">
-      <sup>1</sup>Kyoto University; K's System Co., Ltd. &nbsp;·&nbsp;
-      <sup>2</sup>K's System Co., Ltd. (President) &nbsp;·&nbsp;
+      <sup>1</sup>Kyoto University; K's System Inc. &nbsp;·&nbsp;
+      <sup>2</sup>K's System Inc. (President) &nbsp;·&nbsp;
       <sup>3</sup>AKEMI LABO Inc. (Representative Director)<br>
       ORCID: <a href="https://orcid.org/0009-0008-8546-4889" style="color:var(--sky)">T. Tanaka 0009-0008-8546-4889</a> · <a href="https://orcid.org/0009-0003-7679-8186" style="color:var(--sky)">K. Tanaka 0009-0003-7679-8186</a><br>
       Japan office (registered address of AKEMI LABO Inc.): 2F, Ultimate Meieki 1st, 3-4-10 Meieki, Nakamura-ku, Nagoya, Aichi 450-0002, Japan — 〒450-0002 名古屋市中村区名駅三丁目4番10号 アルティメイト名駅1st 2階<br>
@@ -160,7 +160,7 @@
   </div>
 
   <div class="abstract">
-    <b class="lead">Abstract—</b>The K's System Group — K's System Co., Ltd. and AKEMI LABO Inc., working as one joint structure — develops an independent <i>integrity layer</i> for safety-critical systems. Its main business is the security and safety design of AI in control — the AI no one sees: not the AI that talks on a screen, but the AI whose decisions leave the screen and become force and timing in aircraft, power plants and trains. Certified detection and AI systems already decide; what they cannot do is prove, to a third party, that their decisions were sound and that their records are complete. Our layer sits alongside the certified system without modifying it: it observes every signal and decision, independently verifies the judgement itself, and issues a signed proof record that regulators, insurers and customers can check. In simulation, we show that when records go missing selectively, the failure rate computed from the surviving logs can understate the true rate by up to 4.2 times — and that, under such missingness, the true rate cannot be uniquely recovered from the logs alone. The group's working thesis is simple: <i>algorithms become products.</i>
+    <b class="lead">Abstract—</b>The K's System Group — K's System Inc. and AKEMI LABO Inc., working as one joint structure — develops an independent <i>integrity layer</i> for safety-critical systems. Its main business is the security and safety design of AI in control — the AI no one sees: not the AI that talks on a screen, but the AI whose decisions leave the screen and become force and timing in aircraft, power plants and trains. Certified detection and AI systems already decide; what they cannot do is prove, to a third party, that their decisions were sound and that their records are complete. Our layer sits alongside the certified system without modifying it: it observes every signal and decision, independently verifies the judgement itself, and issues a signed proof record that regulators, insurers and customers can check. In simulation, we show that when records go missing selectively, the failure rate computed from the surviving logs can understate the true rate by up to 4.2 times — and that, under such missingness, the true rate cannot be uniquely recovered from the logs alone. The group's working thesis is simple: <i>algorithms become products.</i>
     <br><br><b class="lead">Background and problem—</b>The social background is a quiet shift of responsibility. Across aviation, energy, transport and medicine, safety judgements are increasingly delegated to certified detection systems and AI. Yet every mechanism by which society afterwards holds those judgements to account — accident investigation, regulatory audit, insurance assessment, litigation — reads one and the same artefact: the system's own log. That artefact is not neutral. It is written by the judged system itself, and its losses are selective rather than random: the entries that disappear are disproportionately the awkward ones. We show that, under such selective missingness, the failure rate computed from the surviving logs can understate the true rate several-fold — and that the true rate cannot be uniquely recovered from those logs alone. A society that automates judgement without automating proof is, in effect, grading its own homework.
     <br><br><b class="lead">What changes—</b>What changes with the group's work is the position of evidence. The operator no longer asks to be trusted: each decision carries an independently produced, signed proof record. A regulator can then audit without the operator's cooperation; an insurer can price risk on verified rather than reported rates; an accident investigator can distinguish <i>the system failed</i> from <i>the record failed</i>; and an engineer who approves an AI-executed computation signs evidence, not an assertion. Because the layer is added alongside the certified system and never modifies it, the change is available to systems already in service.
   </div>
@@ -531,14 +531,14 @@
   </div>
 
   <footer>
-    <div class="ent"><b>K's System Group</b> — K's System Co., Ltd. (Japan) · AKEMI LABO Inc. (Japan) · K's System SAS (Paris-Saclay, France — registration in progress)</div>
+    <div class="ent"><b>K's System Group</b> — K's System Inc. (Japan) · AKEMI LABO Inc. (Japan) · K's System SAS (Paris-Saclay, France — registration in progress)</div>
     <div class="citebox">
       <div class="h">HOW TO CITE THIS WEBSITE</div>
       <p>T. Tanaka, K. Tanaka, and A. Takahashi, "K's System Group: Verification Integrity for Safety-Critical Systems," <i>ksakemi.com</i>, Vol. 1, No. 1, December 2026.</p>
       <div class="doi">Companion preprint: doi:10.5281/zenodo.25434479 · Next issue: Vol. 1, No. 2 — Christmas Special</div>
     </div>
     <div class="links"><a href="contact.html">SUBMIT AN INQUIRY — お問い合わせ</a> &nbsp;·&nbsp; <a href="errata.html">ERRATA &amp; ADDENDA — 正誤表と追補</a> &nbsp;·&nbsp; <a href="christmas.html">VOL. 1, NO. 2 — CHRISTMAS SPECIAL</a></div>
-    <div class="credit">© 2026 K'S SYSTEM CO., LTD. / AKEMI LABO INC. — KSAKEMI.COM · MANUSCRIPT PREPARED IN KYOTO</div>
+    <div class="credit">© 2026 K'S SYSTEM INC. / AKEMI LABO INC. — KSAKEMI.COM · MANUSCRIPT PREPARED IN KYOTO</div>
   </footer>
 
 </div>
