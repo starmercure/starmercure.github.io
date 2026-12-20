@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — K's System × AKEMI LABO</title>
+<meta name="description" content="Contact K's System and AKEMI LABO — verification integrity for safety-critical systems. Kyoto / Paris-Saclay / Los Angeles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf6ec; --panel:#fffdf7; --ink:#2b3a55; --body:#33415e; --sub:#55648a;
+    --line:rgba(43,58,85,.16); --kin:#a97e12; --kin2:#8a680d; --sky:#256089;
+  }
+  *{margin:0; padding:0; box-sizing:border-box}
+  body{background:linear-gradient(180deg,#f3ecff 0%, #e8f3fb 30%, var(--paper) 68%); color:var(--body);
+    font-family:"Noto Sans JP",sans-serif; font-weight:400; line-height:1.9; min-height:100vh}
+  .wrap{max-width:760px; margin:0 auto; padding:44px 24px 70px}
+  .back{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.22em; color:var(--sky); text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.34em; color:var(--kin2); margin-top:38px}
+  h1{font-family:"Cormorant Garamond",serif; font-size:44px; font-weight:600; color:var(--ink); line-height:1.15; margin-top:10px}
+  h1 .jp{font-family:"Shippori Mincho",serif; font-size:19px; letter-spacing:.2em; color:var(--sub); margin-left:10px}
+  .lead{margin-top:16px; font-size:15px}
+  form{margin-top:34px; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    box-shadow:0 6px 24px rgba(43,58,85,.06); padding:32px 34px 36px}
+  label{display:block; font-size:13px; font-weight:600; color:var(--ink); margin:20px 0 6px}
+  label:first-of-type{margin-top:0}
+  label .req{color:#b03a2e; font-weight:700}
+  label .en{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.18em; color:var(--sub); margin-left:8px; font-weight:400}
+  input, textarea{width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff;
+    border:1px solid var(--line); border-radius:8px; padding:11px 14px}
+  input:focus, textarea:focus{outline:2px solid rgba(37,96,137,.45); outline-offset:1px}
+  textarea{min-height:170px; resize:vertical}
+  button{margin-top:28px; width:100%; font:inherit; font-size:16px; font-weight:700; letter-spacing:.08em;
+    color:#fff; background:var(--sky); border:none; border-radius:8px; padding:14px 20px; cursor:pointer}
+  button:hover{background:#1d4f73}
+  .note{margin-top:18px; font-size:12.5px; color:var(--sub)}
+  footer{margin-top:44px; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.14em; color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← BACK TO HOME</a>
+  <div class="kicker">K'S SYSTEM × AKEMI LABO</div>
+  <h1>Contact<span class="jp">お問い合わせ</span></h1>
+  <p class="lead">For research collaboration, product inquiries, media and other questions, please use the form below. Messages are delivered to our office and we will reply by email.<br>研究協力・製品・取材などのお問い合わせは、以下のフォームからお送りください。担当よりメールでご返信いたします。</p>
+
+  <form action="https://formsubmit.co/kssysteminc@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="[ksakemi.com] New inquiry / お問い合わせ">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="http://ksakemi.com/thanks.html">
+    <input type="text" name="_honey" style="display:none">
+
+    <label for="f-name">お名前<span class="req">*</span><span class="en">NAME</span></label>
+    <input id="f-name" type="text" name="name" required autocomplete="name">
+
+    <label for="f-org">ご所属<span class="en">ORGANIZATION</span></label>
+    <input id="f-org" type="text" name="organization" autocomplete="organization">
+
+    <label for="f-email">メールアドレス<span class="req">*</span><span class="en">EMAIL</span></label>
+    <input id="f-email" type="email" name="email" required autocomplete="email">
+
+    <label for="f-subject">件名<span class="req">*</span><span class="en">SUBJECT</span></label>
+    <input id="f-subject" type="text" name="subject" required>
+
+    <label for="f-message">お問い合わせ内容<span class="req">*</span><span class="en">MESSAGE</span></label>
+    <textarea id="f-message" name="message" required></textarea>
+
+    <button type="submit">送信する — Send</button>
+    <p class="note">ご入力いただいた情報は、お問い合わせへの返信のためにのみ使用します。 / Your information is used only to reply to your inquiry.</p>
+  </form>
+
+  <footer>© 2026 K'S SYSTEM CO., LTD. / AKEMI LABO INC. — KSAKEMI.COM</footer>
+</div>
+</body>
+</html>
