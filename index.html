@@ -100,6 +100,11 @@
 
   /* ---------- footer ---------- */
   footer{border-top:1px solid var(--line); margin-top:34px; padding-top:16px; text-align:center}
+  .offices{display:grid; grid-template-columns:1fr 1fr; gap:22px; text-align:left; margin-bottom:18px}
+  @media (max-width:640px){ .offices{grid-template-columns:1fr} }
+  .offices .h{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.22em; color:var(--sky); margin-bottom:6px}
+  .offices p{font-size:13px; line-height:1.7}
+  .offices p b{color:var(--ink)}
   footer .ent{font-size:13px; color:var(--body)}
   footer .ent b{color:var(--ink)}
   footer .links{margin-top:10px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em}
@@ -222,7 +227,7 @@
     <h3>B. Safety &amp; Comfort Control</h3>
     <p>Add-on layers for vehicles and plants that observe, anticipate and cancel unwanted behaviour before it is felt — in the spirit of the great tuning houses: the base machine is respected, and made provably better.</p>
     <h3>C. Verifiable AI Delegation</h3>
-    <p>When an AI performs an engineering computation, a human expert still signs. Our framework makes that signature verifiable, with the evidence chain to defend it — the subject of our most recent manuscript [7], [8].</p>
+    <p>When an AI performs an engineering computation, a human expert still signs. Our framework makes that signature verifiable, with the evidence chain to defend it — the subject of our most recent manuscript [11], [12].</p>
     <h3>D. International Joint Research</h3>
     <p>Joint research with leading university laboratories in France and the United States, building a research foundation that withstands third-party verification. Partner institutions are not named here, in respect of confidentiality obligations.</p>
 
@@ -242,15 +247,20 @@
     <p class="ack">The authors thank their partner institutions and collaborators in Kyoto, Paris and Los Angeles — several of whom remain unnamed here under confidentiality obligations — and the group's mascots, for services to morale.</p>
 
     <h2>REFERENCES</h2>
+    <p style="font-size:12.5px; text-align:center; margin-bottom:12px">Author identifiers — ORCID: <a href="https://orcid.org/0009-0008-8546-4889" style="color:var(--sky)">T. Tanaka: 0009-0008-8546-4889</a> · <a href="https://orcid.org/0009-0003-7679-8186" style="color:var(--sky)">K. Tanaka: 0009-0003-7679-8186</a></p>
     <ul class="refs">
-      <li>[1] T. Tanaka et al., verification integrity study, <i>Aerotecnica Missili e Spazio</i>, 2026. doi:10.1007/s42496-026-00332-5</li>
-      <li>[2] T. Tanaka et al., power-fluctuation detection (PL-SIM foundation), <i>Journal of Plasma and Fusion Research</i>, 2021.</li>
-      <li>[3] Three papers, <i>IEEE ICECET</i>, 2026.</li>
-      <li>[4] <i>IEEE COMPSAC</i>, 2021; <i>GLOBAL</i>, 2015 and 2017.</li>
-      <li>[5] Presentations, <i>INMM Annual Meeting</i>, 2025 (invited poster) and 2026.</li>
-      <li>[6] Eleven preprints, <i>TechRxiv</i>.</li>
-      <li>[7] T. Tanaka, K. Tanaka, and A. Takahashi, “Verifiable AI Delegation,” preprint, <i>Zenodo</i>, 2026. doi:10.5281/zenodo.25434479</li>
-      <li>[8] Manuscripts under review / submitted, <i>IEEE Access</i>, 2026.</li>
+      <li>[1] T. Tanaka, K. Tanaka, S. Konishi, and A. Takahashi, “Invisible to Pilots but Essential for Control: Observability Gaps as Cybersecurity Vulnerabilities in Transport-Category Aircraft with Digital Flight-Control and Protection Functions,” <i>Aerotecnica Missili e Spazio</i>, vol. 105, pp. 1133–1157, 2026. doi:10.1007/s42496-026-00332-5</li>
+      <li>[2] T. Tanaka, H. Chikaraishi, K. Tanaka, R. Hosomi, and K. Miura, “Malware Detection Method by Power Fluctuation Monitoring,” <i>Journal of Plasma and Fusion Research</i>, vol. 97, no. 4, pp. 238–239, 2021.</li>
+      <li>[3] T. Tanaka et al., “Temperature-Tunable Microwave Absorption in Bamboo-Derived Porous Carbon: A Physics-Based Parametric Framework,” <i>Proc. IEEE ICECET</i>, 2026. doi:10.1109/ICECET65726.2026.11632872</li>
+      <li>[4] T. Tanaka et al., “Survivability Oriented Low-SOC Auxiliary Load Shedding for Electric Vehicles: A Scilab and Xcos Implementation,” <i>Proc. IEEE ICECET</i>, 2026. doi:10.1109/ICECET65726.2026.11632672</li>
+      <li>[5] S. Tanaka, T. Tanaka, et al., “Utility-Maximizing Control of Battery Thermal Management Systems in Electric Vehicles Based on Actuarial Expected Loss,” <i>Proc. IEEE ICECET</i>, 2026. doi:10.1109/ICECET65726.2026.11632822</li>
+      <li>[6] D. Kotani, T. Tanaka, and Y. Okabe, “QoS Network Control for Elderly Support Services,” <i>Proc. IEEE COMPSAC</i>, 2021. doi:10.1109/COMPSAC51774.2021.00245</li>
+      <li>[7] M. Tanaka and T. Okubo, “Study on Cyber Attack Resistance to Devices Related to Nuclear Non-Proliferation Inspection,” <i>Proc. GLOBAL 2015</i>, Paris, Paper 5298. (Under the author's former name, Masaru Tanaka.)</li>
+      <li>[8] M. Tanaka, S. Yamada, and T. Okubo, “Safety of Drone Control under the Measurement of Radiation Level,” <i>Proc. GLOBAL 2017</i>, Seoul, Paper A-212. (Under the author's former name.)</li>
+      <li>[9] Presentations, <i>INMM Annual Meeting</i>, 2025 (invited poster) and 2026 (three papers accepted); one domestic conference presentation.</li>
+      <li>[10] Eleven preprints, <i>TechRxiv</i>.</li>
+      <li>[11] T. Tanaka, K. Tanaka, and A. Takahashi, “Verifiable AI Delegation: Grounding Human Approval of AI-Executed Engineering Computations,” preprint, <i>Zenodo</i>, 2026. doi:10.5281/zenodo.25434479</li>
+      <li>[12] T. Tanaka et al., “Detection Is Selection,” <i>IEEE Access</i>, under review (Manuscript ID: Access-2026-57680); “Verifiable AI Delegation,” submitted to <i>IEEE Access</i>, 2026.</li>
     </ul>
 
   </div>
@@ -303,6 +313,20 @@
   </div>
 
   <footer>
+    <div class="offices">
+      <div>
+        <div class="h">JAPAN OFFICE — 日本事務所</div>
+        <p><b>AKEMI LABO Inc.（登記所在地）</b><br>
+        2F, Ultimate Meieki 1st, 3-4-10 Meieki, Nakamura-ku, Nagoya, Aichi 450-0002, Japan<br>
+        〒450-0002 名古屋市中村区名駅三丁目4番10号 アルティメイト名駅1st 2階</p>
+      </div>
+      <div>
+        <div class="h">FRANCE OFFICE — フランス事務所</div>
+        <p><b>K's System SAS</b> (registration in progress)<br>
+        c/o WIPSE — SPL Welcome in Paris-Saclay Entreprises,<br>
+        21 rue Jean Rostand, Parc Club Orsay Université, 91400 Orsay, France</p>
+      </div>
+    </div>
     <div class="ent"><b>K's System Group</b> — K's System Co., Ltd. (Japan) · AKEMI LABO Inc. (Japan) · K's System SAS (Paris-Saclay, France — registration in progress)</div>
     <div class="citebox">
       <div class="h">HOW TO CITE THIS WEBSITE</div>
