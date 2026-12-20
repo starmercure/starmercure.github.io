@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Screen There Is Control — K's System Group, Supplementary Article</title>
+<meta name="description" content="What actually moves aircraft, power plants and trains: control — the AI beyond the screen, and why its security and safety must be designed. A supplementary article of the K's System Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#f3ecff; --bg2:#e8f3fb; --paper:#fffef9; --ink:#233250; --body:#2f3d5c; --sub:#4d5d80;
+    --line:rgba(35,50,80,.28); --line2:rgba(35,50,80,.14);
+    --kin:#a97e12; --kin2:#85620c; --sky:#256089; --red:#b23a26; --teal:#1e7a6d;
+  }
+  *{margin:0; padding:0; box-sizing:border-box}
+  body{
+    background:linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 34%, #faf6ec 75%);
+    color:var(--body); font-family:"Noto Serif","Noto Sans JP",serif; font-weight:400;
+    line-height:1.75; overflow-x:hidden; padding:34px 16px 60px;
+  }
+  .sheet{
+    position:relative; z-index:1; max-width:1060px; margin:0 auto; background:var(--paper);
+    border:1px solid var(--line2); box-shadow:0 18px 60px rgba(35,50,80,.14);
+    padding:46px 58px 40px;
+  }
+  @media (max-width:760px){ .sheet{padding:30px 22px} }
+  .mast{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.18em; color:var(--sub);
+    border-bottom:3px double var(--ink); padding-bottom:10px}
+  .mast b{color:var(--ink)}
+  .titleblock{text-align:center; padding:34px 10px 6px}
+  .group-en{font-family:"Cormorant Garamond",serif; font-size:clamp(30px,4.6vw,44px); font-weight:700;
+    color:var(--ink); letter-spacing:.015em; line-height:1.12}
+  .papertitle{font-family:"Noto Serif",serif; font-size:clamp(18px,2.5vw,23px); font-weight:600; color:var(--ink);
+    line-height:1.45; max-width:840px; margin:22px auto 0}
+  .authors{margin-top:20px; font-size:16.5px; color:var(--ink)}
+  .authors sup{font-size:11px; color:var(--sky)}
+  .received{margin-top:14px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; color:var(--sub)}
+  .abstract{max-width:860px; margin:26px auto 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 6px; font-size:14.5px; text-align:justify}
+  .abstract b.lead{color:var(--ink)}
+  .cols{columns:2; column-gap:40px; column-rule:1px solid var(--line2); margin-top:28px}
+  @media (max-width:760px){ .cols{columns:1} }
+  .cols p{font-size:14.5px; text-align:justify; margin-bottom:12px}
+  .cols h2{font-family:"Noto Serif",serif; font-size:15.5px; font-weight:700; color:var(--ink);
+    letter-spacing:.05em; text-align:center; margin:22px 0 12px; break-after:avoid}
+  .cols h2:first-child{margin-top:0}
+  .spanall{column-span:all; margin:18px 0 6px}
+  .figbox{border:1px solid var(--line2); background:#fff; padding:16px 14px 10px}
+  .figbox svg{width:100%; height:auto; display:block}
+  .figcap{font-size:12.5px; color:var(--body); margin-top:10px; text-align:justify}
+  .figcap b{color:var(--ink)}
+  table.ex{width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0 14px}
+  table.ex th, table.ex td{border:1px solid var(--line2); padding:8px 11px; text-align:left; vertical-align:top}
+  table.ex th{background:#f4f1e6; color:var(--ink); font-weight:700; white-space:nowrap}
+  .qbox{border:1.5px solid var(--sky); background:#eef5fa; padding:14px 16px; margin:14px 0; break-inside:avoid}
+  .qbox .q{font-size:16.5px; font-weight:700; color:var(--ink); margin-bottom:6px}
+  .qbox p{font-size:13.5px; margin:0}
+  .gbox{border:1.5px solid var(--teal); background:#ecf6f2; padding:14px 16px; margin:14px 0; break-inside:avoid}
+  .gbox .q{font-size:16px; font-weight:700; color:#14594f; margin-bottom:6px}
+  .gbox p{font-size:13.5px; margin:0}
+  footer{border-top:1px solid var(--line); margin-top:34px; padding-top:16px; text-align:center}
+  footer .links{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em}
+  footer .links a{color:var(--sky); text-decoration:none}
+  footer .links a:hover{text-decoration:underline}
+  footer .credit{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; color:var(--sub); margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <div class="mast">
+    <span><b>KSAKEMI.COM</b> — SUPPLEMENTARY ARTICLE</span>
+    <span>VOL. 1, SUPPLEMENT S1 · DECEMBER 2026</span>
+    <span>KYOTO — PARIS-SACLAY — LOS ANGELES</span>
+  </div>
+
+  <div class="titleblock">
+    <div class="group-en">Beyond the Screen There Is Control</div>
+    <div class="papertitle">What actually moves aircraft, nuclear plants and trains — and why the security and safety of that invisible AI must be designed, not assumed</div>
+    <div class="authors">Taku Tanaka<sup>1</sup>, Keiko Tanaka<sup>2</sup>, and Akemi Takahashi<sup>3</sup></div>
+    <div class="received">SUPPLEMENT TO VOL. 1, NO. 1 · TRANSLATED FROM THE GROUP'S JAPANESE EXPLAINER · <a href="index.html" style="color:var(--sky)">BACK TO THE MAIN ARTICLE</a></div>
+  </div>
+
+  <div class="abstract">
+    <b class="lead">Abstract—</b>The AI everyone talks about is the “brain” part: it writes text and makes pictures. But an aircraft, a nuclear plant and a Shinkansen do not move with a brain alone. What actually moves things is the “hands and feet” — and the mechanism that keeps checking them. That mechanism is <i>control</i>. This supplementary article sets out, in plain terms, the difference between the AI that ends on a screen and the AI that moves reality; why the second kind is where accidents, and therefore security and safety design, live; and why this is the K's System Group's main field of work.
+  </div>
+
+  <div class="cols">
+
+    <h2>1. BEYOND THE SCREEN OF THE AI, THERE IS “CONTROL”</h2>
+    <p>The AI in the news is the “head” part — it composes sentences and paints pictures. But an aeroplane, a nuclear power station and a bullet train are not moved by a head alone. Actually moving things takes “hands and feet”, and a mechanism that keeps confirming them. That is control.</p>
+
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 250" role="img" aria-label="The flow by which a thing comes to move: AI, control, actuator, feedback">
+          <defs>
+            <marker id="arwS1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55648a"/></marker>
+          </defs>
+          <text x="10" y="24" fill="#55648a" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">THE FLOW BY WHICH A THING COMES TO MOVE</text>
+          <rect x="10" y="40" width="300" height="118" rx="10" fill="#eef5fa" stroke="#256089" stroke-width="1.3"/>
+          <text x="28" y="72" fill="#256089" font-size="16" font-family="IBM Plex Mono, monospace">AI ON THE SCREEN</text>
+          <text x="28" y="100" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· writes text · makes pictures</text>
+          <text x="28" y="122" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· tells apart · predicts</text>
+          <text x="28" y="144" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· the part that “thinks”</text>
+          <line x1="314" y1="99" x2="352" y2="99" stroke="#75839c" stroke-width="1.8" marker-end="url(#arwS1)"/>
+          <rect x="358" y="40" width="300" height="118" rx="10" fill="#ecf6f2" stroke="#1e7a6d" stroke-width="1.3"/>
+          <text x="376" y="72" fill="#14594f" font-size="16" font-family="IBM Plex Mono, monospace">CONTROL</text>
+          <text x="376" y="100" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· turns commands into force and timing</text>
+          <text x="376" y="122" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· confirms safety</text>
+          <line x1="662" y1="99" x2="700" y2="99" stroke="#75839c" stroke-width="1.8" marker-end="url(#arwS1)"/>
+          <rect x="706" y="40" width="324" height="118" rx="10" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.3"/>
+          <text x="724" y="72" fill="#85620c" font-size="16" font-family="IBM Plex Mono, monospace">ACTUATOR</text>
+          <text x="724" y="100" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· motor · valve · rudder · hydraulic cylinder</text>
+          <text x="724" y="122" fill="#2f3d5c" font-size="12.5" font-family="Noto Sans JP, sans-serif">· the part that “moves”</text>
+          <path d="M 868 158 L 868 196 L 160 196 L 160 162" fill="none" stroke="#55648a" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arwS1)"/>
+          <text x="514" y="190" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="middle">SENSORS MEASURE — IF IT HAS DRIFTED, IT IS CORRECTED (FEEDBACK)</text>
+        </svg>
+        <div class="figcap"><b>Fig. S1.</b> From judgement to motion. The screen AI thinks; control turns the thought into force and timing, and confirms safety; the actuator moves the world. Feedback closes the loop.</div>
+      </div>
+    </div>
+
+    <h2>2. CONCRETE EXAMPLES — WHAT IS MOVING, OUTSIDE THE SCREEN</h2>
+    <table class="ex">
+      <tr><th>Aircraft</th><td>Finely moves the wing's control surfaces, holding the aircraft's attitude steady even when it is shaken.</td></tr>
+      <tr><th>Nuclear power</th><td>With control rods and coolant valves, holds the output constant.</td></tr>
+      <tr><th>Shinkansen</th><td>Adjusts the force of the motors to accelerate and decelerate, and suppresses sway.</td></tr>
+      <tr><th>Nuclear submarine</th><td>Holds its depth with rudders and pumps, and advances in silence.</td></tr>
+    </table>
+
+    <div class="qbox">
+      <div class="q">The question that tells a real “AI expert”: “So — what does it move, and how?”</div>
+      <p>People who can only speak of what happens on the screen run out of words at this question. People who truly understand can speak all the way through: to what moves, and to how its safety is confirmed.</p>
+    </div>
+
+    <h2>3. WHY JAPAN'S AI CONVERSATION FEELS UNSATISFYING</h2>
+    <p>Japan's “AI” debate is centred on what is on the screen — generative AI and chat. Yet aircraft, nuclear plants, the Shinkansen and submarines are, in fact, being moved by control technology outside the screen. Precisely because it is unglamorous and seldom comes to the surface, the importance of this field is hard to convey in Japan — and its research, it is said, tends to lag.</p>
+
+    <div class="gbox">
+      <div class="q">AI is the “brain”; control is the “hands, feet and nerves”.</div>
+      <p>What moves the world is the two together.</p>
+    </div>
+    <p>The contests of AI from here on will not be decided by on-screen cleverness alone. In the control outside the screen — and in how its safety is assured — there lie the true difficulty, and the true value.</p>
+
+    <h2>4. BEYOND THE COMPUTER, “CONTROL” MOVES REALITY</h2>
+    <p>The difference from “wall-ball AI” is where the output goes. In wall-ball, words come back to you, and it ends. In AI connected to control, motors and valves move on the far side of it — the reality of heavy industry, nuclear power and aircraft moves.</p>
+
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 210" role="img" aria-label="Block diagram 1: wall-ball AI completes inside the screen">
+          <defs>
+            <marker id="arwS2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55648a"/></marker>
+          </defs>
+          <text x="10" y="24" fill="#55648a" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">BLOCK DIAGRAM (1) — WALL-BALL AI: IT COMPLETES INSIDE THE SCREEN</text>
+          <rect x="10" y="40" width="300" height="96" rx="10" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="28" y="72" fill="#2b3a55" font-size="15" font-family="IBM Plex Mono, monospace">HUMAN</text>
+          <text x="28" y="98" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">asks a question</text>
+          <text x="28" y="118" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">throws an idea</text>
+          <line x1="314" y1="88" x2="372" y2="88" stroke="#75839c" stroke-width="1.8" marker-end="url(#arwS2)"/>
+          <rect x="378" y="40" width="330" height="96" rx="10" fill="#eef5fa" stroke="#256089" stroke-width="1.3"/>
+          <text x="396" y="72" fill="#256089" font-size="15" font-family="IBM Plex Mono, monospace">AI (INSIDE THE SCREEN)</text>
+          <text x="396" y="98" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">returns an answer</text>
+          <text x="396" y="118" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">words only</text>
+          <path d="M790,52 l16,12 M790,78 l16,12 M790,104 l16,12" stroke="#b23a26" stroke-width="2.6"/>
+          <text x="826" y="94" fill="#b23a26" font-size="15" font-family="IBM Plex Mono, monospace">WALL</text>
+          <path d="M 543 136 L 543 172 L 166 172 L 166 140" fill="none" stroke="#55648a" stroke-width="1.4" marker-end="url(#arwS2)"/>
+          <text x="355" y="196" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="middle">WHAT COMES BACK IS “WORDS”. NOT ONE MILLIMETRE OF REAL MACHINERY MOVES.</text>
+        </svg>
+        <div class="figcap"><b>Fig. S2.</b> Wall-ball AI. The exchange is complete inside the screen; the wall is never crossed, and nothing physical is at stake.</div>
+      </div>
+    </div>
+
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 300" role="img" aria-label="Block diagram 2: control-connected AI reaches outside the screen">
+          <defs>
+            <marker id="arwS3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55648a"/></marker>
+          </defs>
+          <text x="10" y="24" fill="#2f6f9f" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">BLOCK DIAGRAM (2) — CONTROL-CONNECTED AI: IT REACHES OUTSIDE THE SCREEN</text>
+          <rect x="10" y="40" width="200" height="96" rx="10" fill="#eef5fa" stroke="#256089" stroke-width="1.3"/>
+          <text x="26" y="72" fill="#256089" font-size="15" font-family="IBM Plex Mono, monospace">AI</text>
+          <text x="26" y="98" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">judges</text>
+          <text x="26" y="118" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">issues commands</text>
+          <line x1="214" y1="88" x2="246" y2="88" stroke="#75839c" stroke-width="1.8" marker-end="url(#arwS3)"/>
+          <rect x="252" y="40" width="230" height="96" rx="10" fill="#ecf6f2" stroke="#1e7a6d" stroke-width="1.3"/>
+          <text x="268" y="72" fill="#14594f" font-size="15" font-family="IBM Plex Mono, monospace">CONTROL</text>
+          <text x="268" y="98" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">force and timing</text>
+          <text x="268" y="118" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">confirms safety</text>
+          <line x1="486" y1="88" x2="518" y2="88" stroke="#75839c" stroke-width="1.8" marker-end="url(#arwS3)"/>
+          <rect x="524" y="40" width="230" height="96" rx="10" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.3"/>
+          <text x="540" y="72" fill="#85620c" font-size="15" font-family="IBM Plex Mono, monospace">ACTUATOR</text>
+          <text x="540" y="98" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">motor · hydraulics</text>
+          <text x="540" y="118" fill="#55648a" font-size="12" font-family="Noto Sans JP, sans-serif">valve · rudder</text>
+          <line x1="758" y1="88" x2="790" y2="88" stroke="#75839c" stroke-width="1.8" marker-end="url(#arwS3)"/>
+          <rect x="796" y="40" width="234" height="96" rx="10" fill="#2b3a55" stroke="#2b3a55"/>
+          <text x="812" y="72" fill="#ffffff" font-size="15" font-family="IBM Plex Mono, monospace">REAL MACHINES</text>
+          <text x="812" y="98" fill="#c9d4e6" font-size="12" font-family="Noto Sans JP, sans-serif">heavy industry · nuclear power</text>
+          <text x="812" y="118" fill="#c9d4e6" font-size="12" font-family="Noto Sans JP, sans-serif">aircraft</text>
+          <rect x="252" y="168" width="230" height="56" rx="8" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="268" y="192" fill="#b23a26" font-size="12.5" font-family="IBM Plex Mono, monospace">HEAVY INDUSTRY</text>
+          <text x="268" y="212" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">cranes · presses · turbines</text>
+          <rect x="524" y="168" width="230" height="56" rx="8" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="540" y="192" fill="#b23a26" font-size="12.5" font-family="IBM Plex Mono, monospace">NUCLEAR POWER</text>
+          <text x="540" y="212" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">control rods · coolant pumps</text>
+          <rect x="796" y="168" width="234" height="56" rx="8" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="812" y="192" fill="#b23a26" font-size="12.5" font-family="IBM Plex Mono, monospace">AIRCRAFT</text>
+          <text x="812" y="212" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">rudders · engines · landing gear</text>
+          <path d="M 913 224 L 913 258 L 110 258 L 110 140" fill="none" stroke="#2f6f9f" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arwS3)"/>
+          <text x="511" y="252" fill="#2f6f9f" font-size="11.5" font-family="IBM Plex Mono, monospace" text-anchor="middle">MEASURED BY SENSORS AND CONFIRMED — IF IT HAS DRIFTED, IT IS CORRECTED (FEEDBACK)</text>
+        </svg>
+        <div class="figcap"><b>Fig. S3.</b> Control-connected AI. The output crosses the screen and becomes physical force in heavy industry, nuclear power and aircraft — which is why “confirming” is not a courtesy but a necessity.</div>
+      </div>
+    </div>
+
+    <h2>5. WHAT IS DIFFERENT</h2>
+    <table class="ex">
+      <tr><th>Where the output goes</th><td>Wall-ball: it ends in words.</td><td>Control: it turns into physical force, and machines move.</td></tr>
+      <tr><th>When it errs</th><td>You can simply say it again.</td><td>It leads to accidents. That is why “confirming” is indispensable.</td></tr>
+      <tr><th>The technology it takes</th><td>Cleverness on the screen.</td><td>Cleverness + control + verification of safety.</td></tr>
+    </table>
+    <p>On the left, wall-ball AI; on the right, AI connected to control.</p>
+
+    <div class="gbox">
+      <div class="q">Wall-ball is “consultation”; control is “execution”.</div>
+      <p>The true value of AI is born when it connects with the reality outside the screen.</p>
+    </div>
+    <p>That connection — its security, its safety, and the proof that both held — is the K's System Group's main business. The mechanism is set out in the main article, Sections I–II.</p>
+
+  </div>
+
+  <footer>
+    <div class="links"><a href="index.html">← MAIN ARTICLE (VOL. 1, NO. 1)</a> &nbsp;·&nbsp; <a href="contact.html">CONTACT — MANUSCRIPT SUBMISSION</a></div>
+    <div class="credit">© 2026 K'S SYSTEM CO., LTD. × AKEMI LABO INC. — KSAKEMI.COM</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
