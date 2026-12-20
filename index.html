@@ -161,8 +161,55 @@
 
   <div class="abstract">
     <b class="lead">Abstract—</b>The K's System Group — K's System Co., Ltd. and AKEMI LABO Inc., working as one joint structure — develops an independent <i>integrity layer</i> for safety-critical systems. Certified detection and AI systems already decide; what they cannot do is prove, to a third party, that their decisions were sound and that their records are complete. Our layer sits alongside the certified system without modifying it: it observes every signal and decision, independently verifies the judgement itself, and issues a signed proof record that regulators, insurers and customers can check. In simulation, we show that when records go missing selectively, the failure rate computed from the surviving logs can understate the true rate by up to 4.2 times — and that, under such missingness, the true rate cannot be uniquely recovered from the logs alone. The group's working thesis is simple: <i>algorithms become products.</i>
+    <br><br><b class="lead">Background and problem—</b>The social background is a quiet shift of responsibility. Across aviation, energy, transport and medicine, safety judgements are increasingly delegated to certified detection systems and AI. Yet every mechanism by which society afterwards holds those judgements to account — accident investigation, regulatory audit, insurance assessment, litigation — reads one and the same artefact: the system's own log. That artefact is not neutral. It is written by the judged system itself, and its losses are selective rather than random: the entries that disappear are disproportionately the awkward ones. We show that, under such selective missingness, the failure rate computed from the surviving logs can understate the true rate several-fold — and that the true rate cannot be uniquely recovered from those logs alone. A society that automates judgement without automating proof is, in effect, grading its own homework.
+    <br><br><b class="lead">What changes—</b>What changes with the group's work is the position of evidence. The operator no longer asks to be trusted: each decision carries an independently produced, signed proof record. A regulator can then audit without the operator's cooperation; an insurer can price risk on verified rather than reported rates; an accident investigator can distinguish <i>the system failed</i> from <i>the record failed</i>; and an engineer who approves an AI-executed computation signs evidence, not an assertion. Because the layer is added alongside the certified system and never modifies it, the change is available to systems already in service.
   </div>
   <p class="terms"><b>Index Terms—</b>Verification integrity, safety-critical control, detection integrity, selective missingness, AI delegation, auditability, proof records.</p>
+
+  <div style="max-width:860px; margin:20px auto 0">
+    <div class="figbox">
+      <svg viewBox="0 0 1040 280" role="img" aria-label="The verification gap, and how the integrity layer closes it">
+        <defs>
+          <marker id="arwF1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55648a"/></marker>
+          <marker id="arwF1C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker>
+        </defs>
+        <text x="10" y="24" fill="#b23a26" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">A · TODAY — THE RECORD IS WRITTEN BY THE JUDGED SYSTEM ITSELF</text>
+        <rect x="10" y="38" width="150" height="66" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+        <text x="26" y="66" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">SAFETY EVENT</text>
+        <text x="26" y="88" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">incident · anomaly · decision point</text>
+        <line x1="164" y1="71" x2="196" y2="71" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF1)"/>
+        <rect x="202" y="38" width="216" height="66" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+        <text x="218" y="66" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">CERTIFIED SYSTEM JUDGES</text>
+        <text x="218" y="88" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">detection / AI — exactly as certified</text>
+        <line x1="422" y1="71" x2="454" y2="71" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF1)"/>
+        <rect x="460" y="38" width="230" height="66" rx="9" fill="#ffffff" stroke="#b23a26" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <text x="476" y="66" fill="#b23a26" font-size="14" font-family="IBM Plex Mono, monospace">ITS OWN LOG</text>
+        <text x="476" y="88" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">entries lost — selectively, not randomly</text>
+        <line x1="694" y1="71" x2="726" y2="71" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF1)"/>
+        <rect x="732" y="38" width="298" height="66" rx="9" fill="#f9e9e4" stroke="#b23a26"/>
+        <text x="748" y="66" fill="#b23a26" font-size="14" font-family="IBM Plex Mono, monospace">RECORDED RATE ≪ TRUE RATE</text>
+        <text x="748" y="88" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">understated by up to 4.2× (Section I, Fig. 2)</text>
+        <text x="10" y="142" fill="#2f6f9f" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">B · WITH THE INTEGRITY LAYER — THE EVIDENCE IS PRODUCED INDEPENDENTLY</text>
+        <rect x="10" y="156" width="210" height="66" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+        <text x="26" y="184" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">SIGNALS + DECISIONS</text>
+        <text x="26" y="206" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">tapped from outside the judged system</text>
+        <line x1="224" y1="189" x2="256" y2="189" stroke="#2f6f9f" stroke-width="1.6" marker-end="url(#arwF1C)"/>
+        <rect x="262" y="156" width="250" height="66" rx="9" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.4"/>
+        <text x="278" y="184" fill="#8a680d" font-size="14" font-family="IBM Plex Mono, monospace">INTEGRITY LAYER</text>
+        <text x="278" y="206" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">observe · verify — independently</text>
+        <line x1="516" y1="189" x2="548" y2="189" stroke="#2f6f9f" stroke-width="1.6" marker-end="url(#arwF1C)"/>
+        <rect x="554" y="156" width="220" height="66" rx="9" fill="#ffffff" stroke="#7fb6cf"/>
+        <text x="570" y="184" fill="#2f6f9f" font-size="14" font-family="IBM Plex Mono, monospace">SIGNED PROOF RECORD</text>
+        <text x="570" y="206" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">issued for every decision</text>
+        <line x1="778" y1="189" x2="810" y2="189" stroke="#2f6f9f" stroke-width="1.6" marker-end="url(#arwF1C)"/>
+        <rect x="816" y="156" width="214" height="66" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+        <text x="832" y="184" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">ANYONE CAN CHECK</text>
+        <text x="832" y="206" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">regulator · insurer · customer</text>
+        <text x="520" y="256" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="middle" letter-spacing="2">OPERATION IS UNCHANGED — WHAT CHANGES IS WHO HOLDS THE EVIDENCE</text>
+      </svg>
+      <div class="figcap"><b>Fig. 1.</b> The verification gap. (A) Today, the record of a safety judgement is written by the judged system itself; selective loss leaves the recorded rate several-fold below the truth, and the truth cannot be recovered from what survives. (B) With the integrity layer, the evidence is produced independently of the judged system, and any third party can check it.</div>
+    </div>
+  </div>
 
   <div class="cols">
 
@@ -174,6 +221,37 @@
       <div class="n">4.2×</div>
       <p>In a 200,000-event simulation (30 runs), recorded failure rates understated the true rate by up to <b>4.2 times</b> under selective missingness. Under such missingness, the true rate is <b>not uniquely identifiable</b> from the surviving logs alone — which is precisely why an independent layer, observing from outside the system, is necessary.</p>
       <div class="src">SOURCE: VERIFICATION INTEGRITY PROGRAMME, 2026</div>
+    </div>
+
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 320" role="img" aria-label="Bar chart: recorded failure rates understate the true rate by 2.03 to 4.23 times">
+          <text x="10" y="26" fill="#55648a" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">RECORDED FAILURE RATE ÷ TRUE RATE — UNDERSTATEMENT FACTOR (×)</text>
+          <line x1="90" y1="211" x2="1010" y2="211" stroke="#b23a26" stroke-width="1.2" stroke-dasharray="6 4"/>
+          <line x1="90" y1="162" x2="1010" y2="162" stroke="#dbe2ec" stroke-width="1"/>
+          <line x1="90" y1="113" x2="1010" y2="113" stroke="#dbe2ec" stroke-width="1"/>
+          <line x1="90" y1="64" x2="1010" y2="64" stroke="#dbe2ec" stroke-width="1"/>
+          <text x="78" y="215" fill="#b23a26" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">1.0</text>
+          <text x="78" y="166" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">2.0</text>
+          <text x="78" y="117" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">3.0</text>
+          <text x="78" y="68" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">4.0</text>
+          <text x="1020" y="200" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="end">1.0 = NO UNDERSTATEMENT</text>
+          <rect x="170" y="161" width="120" height="99" fill="#2f6f9f"/>
+          <rect x="380" y="64" width="120" height="196" fill="#2f6f9f"/>
+          <rect x="590" y="155" width="120" height="105" fill="#2f6f9f"/>
+          <rect x="800" y="53" width="120" height="207" fill="#b23a26"/>
+          <text x="230" y="148" fill="#2b3a55" font-size="17" font-family="IBM Plex Mono, monospace" text-anchor="middle">2.03×</text>
+          <text x="440" y="51" fill="#2b3a55" font-size="17" font-family="IBM Plex Mono, monospace" text-anchor="middle">4.01×</text>
+          <text x="650" y="142" fill="#2b3a55" font-size="17" font-family="IBM Plex Mono, monospace" text-anchor="middle">2.14×</text>
+          <text x="860" y="40" fill="#b23a26" font-size="17" font-family="IBM Plex Mono, monospace" text-anchor="middle">4.23×</text>
+          <line x1="90" y1="260" x2="1010" y2="260" stroke="#55648a" stroke-width="1.4"/>
+          <text x="230" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION A</text>
+          <text x="440" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION B</text>
+          <text x="650" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION C</text>
+          <text x="860" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION D</text>
+        </svg>
+        <div class="figcap"><b>Fig. 2.</b> How far the recorded failure rate understates the true rate under selective missingness, by condition (simulation: 200,000 events, 30 runs). Under such missingness the true rate is not uniquely identifiable from the surviving logs alone — the gap cannot be closed by better statistics on the same records, only by an independent record.</div>
+      </div>
     </div>
 
     <h2>II. THE INTEGRITY LAYER</h2>
@@ -220,7 +298,7 @@
           <path d="M 370 274 L 370 322 L 524 322 L 524 280" fill="none" stroke="#b23a26" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arw)"/>
           <text x="447" y="342" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">DISCREPANCY → ALERT TO OPERATOR</text>
         </svg>
-        <div class="figcap"><b>Fig. 1.</b> The integrity layer sits alongside the certified system. It never replaces it: operation remains with the certified system, evidence with the layer.</div>
+        <div class="figcap"><b>Fig. 3.</b> The integrity layer sits alongside the certified system. It never replaces it: operation remains with the certified system, evidence with the layer.</div>
       </div>
     </div>
 
@@ -234,6 +312,39 @@
     <h3>D. International Joint Research</h3>
     <p>Joint research with leading university laboratories in France and the United States, building a research foundation that withstands third-party verification. Partner institutions are not named here, in respect of confidentiality obligations.</p>
 
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 200" role="img" aria-label="Four lines of activity on one integrity layer">
+          <defs>
+            <marker id="arwF4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a97e12"/></marker>
+          </defs>
+          <rect x="10" y="24" width="238" height="84" rx="9" fill="#ffffff" stroke="#7fb6cf"/>
+          <text x="26" y="56" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">A · DETECTION</text>
+          <text x="26" y="76" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">INTEGRITY (PL-SIM)</text>
+          <text x="26" y="97" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">the founding line of work</text>
+          <rect x="272" y="24" width="238" height="84" rx="9" fill="#ffffff" stroke="#7fb6cf"/>
+          <text x="288" y="56" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">B · SAFETY &amp; COMFORT</text>
+          <text x="288" y="76" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">CONTROL</text>
+          <text x="288" y="97" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">add-on layers for vehicles &amp; plants</text>
+          <rect x="534" y="24" width="238" height="84" rx="9" fill="#ffffff" stroke="#7fb6cf"/>
+          <text x="550" y="56" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">C · VERIFIABLE AI</text>
+          <text x="550" y="76" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">DELEGATION</text>
+          <text x="550" y="97" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">a human signature that can be checked</text>
+          <rect x="796" y="24" width="234" height="84" rx="9" fill="#ffffff" stroke="#7fb6cf"/>
+          <text x="812" y="56" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">D · JOINT RESEARCH</text>
+          <text x="812" y="76" fill="#2f6f9f" font-size="13.5" font-family="IBM Plex Mono, monospace">FRANCE — USA — JAPAN</text>
+          <text x="812" y="97" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">a record third parties can verify</text>
+          <line x1="129" y1="108" x2="129" y2="140" stroke="#a97e12" stroke-width="1.5" marker-end="url(#arwF4)"/>
+          <line x1="391" y1="108" x2="391" y2="140" stroke="#a97e12" stroke-width="1.5" marker-end="url(#arwF4)"/>
+          <line x1="653" y1="108" x2="653" y2="140" stroke="#a97e12" stroke-width="1.5" marker-end="url(#arwF4)"/>
+          <line x1="913" y1="108" x2="913" y2="140" stroke="#a97e12" stroke-width="1.5" marker-end="url(#arwF4)"/>
+          <rect x="10" y="146" width="1020" height="38" rx="9" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.3"/>
+          <text x="520" y="171" fill="#8a680d" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle" letter-spacing="2">ONE INTEGRITY LAYER — OBSERVE · VERIFY · PROVE</text>
+        </svg>
+        <div class="figcap"><b>Fig. 4.</b> The group's four lines of activity. Different domains, one foundation: every line rests on the same integrity layer, and every result is issued as a record a third party can check.</div>
+      </div>
+    </div>
+
     <h2>IV. RECORD TO DATE</h2>
     <ul>
       <li><b>2024 — ongoing:</b> Joint research on detection integrity with a leading university in Paris (France); Japan-side principal investigator.</li>
@@ -243,8 +354,67 @@
       <li><b>2024 — 2027:</b> US Office of Naval Research Global — research grant programme on detection integrity.</li>
     </ul>
 
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 200" role="img" aria-label="Timeline of the record to date, 2024 to 2027">
+          <line x1="30" y1="100" x2="1000" y2="100" stroke="#55648a" stroke-width="1.6"/>
+          <path d="M1000,100 l-12,-5 v10 z" fill="#55648a"/>
+          <circle cx="110" cy="100" r="6" fill="#2b3a55"/>
+          <text x="110" y="76" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle">2024</text>
+          <text x="110" y="132" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">Joint research begins</text>
+          <text x="110" y="150" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">Paris, France — Japan-side PI</text>
+          <circle cx="330" cy="100" r="6" fill="#2b3a55"/>
+          <text x="330" y="76" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle">2024</text>
+          <text x="330" y="132" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">MOU — celestial navigation</text>
+          <text x="330" y="150" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">leading US institute of technology</text>
+          <circle cx="545" cy="100" r="6" fill="#a97e12"/>
+          <text x="545" y="76" fill="#8a680d" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle">2024–2027</text>
+          <text x="545" y="132" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">ONR Global research grant</text>
+          <text x="545" y="150" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">detection integrity programme</text>
+          <circle cx="755" cy="100" r="6" fill="#2b3a55"/>
+          <text x="755" y="76" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle">2026</text>
+          <text x="755" y="132" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">Agreement of Cooperation</text>
+          <text x="755" y="150" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">Los Angeles, USA — executed</text>
+          <circle cx="950" cy="100" r="6" fill="#2b3a55"/>
+          <text x="950" y="76" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle">2026</text>
+          <text x="950" y="132" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">Experiments at scale</text>
+          <text x="950" y="150" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">US national testbed</text>
+        </svg>
+        <div class="figcap"><b>Fig. 5.</b> The record to date, 2024–2027. Partner institutions are described rather than named, in respect of confidentiality obligations; the ONR Global programme is named with its sponsor's visibility in mind.</div>
+      </div>
+    </div>
+
     <h2>V. AN ONGOING EXPERIMENT</h2>
     <p>Beyond the engineering, the group runs a lighter experiment with a serious core: <i>character transplantation.</i> Each of the group's mascots (Section VI) is modelled on a real member, and we are loading each member's personality, way of thinking and abilities — and even their physical condition and daily state — into AI, so that each mascot gradually thinks, judges and speaks like the person behind it. “Kawaii” is a Japanese aesthetic the world already loves; we hold that serious technology travels further with a smile — and that a mascot can be more than a likeness: a living proxy of a member.</p>
+
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 215" role="img" aria-label="Character transplantation: from member to mascot to living proxy">
+          <defs>
+            <marker id="arwF6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55648a"/></marker>
+          </defs>
+          <rect x="10" y="45" width="280" height="84" rx="10" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="26" y="76" fill="#2b3a55" font-size="15" font-family="IBM Plex Mono, monospace">THE MEMBER</text>
+          <text x="26" y="99" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">personality · way of thinking · abilities</text>
+          <text x="26" y="117" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">physical condition · daily state</text>
+          <line x1="294" y1="87" x2="350" y2="87" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF6)"/>
+          <text x="322" y="72" fill="#55648a" font-size="10.5" font-family="IBM Plex Mono, monospace" text-anchor="middle">TRANSPLANT</text>
+          <rect x="356" y="45" width="300" height="84" rx="10" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.4"/>
+          <text x="372" y="76" fill="#8a680d" font-size="15" font-family="IBM Plex Mono, monospace">THE MASCOT</text>
+          <text x="372" y="99" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">thinks · judges · speaks</text>
+          <text x="372" y="117" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">— gradually, as the member does</text>
+          <line x1="660" y1="87" x2="716" y2="87" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF6)"/>
+          <text x="688" y="72" fill="#55648a" font-size="10.5" font-family="IBM Plex Mono, monospace" text-anchor="middle">SERVES AS</text>
+          <rect x="722" y="45" width="308" height="84" rx="10" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="738" y="76" fill="#2b3a55" font-size="15" font-family="IBM Plex Mono, monospace">A LIVING PROXY</text>
+          <text x="738" y="99" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">serious technology,</text>
+          <text x="738" y="117" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif">travelling with a smile</text>
+          <path d="M 506 129 L 506 172 L 150 172 L 150 133" fill="none" stroke="#b23a26" stroke-width="1.3" stroke-dasharray="5 5" marker-end="url(#arwF6)"/>
+          <text x="328" y="192" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">DAILY STATE, LOADED CONTINUOUSLY</text>
+        </svg>
+        <div class="figcap"><b>Fig. 6.</b> Character transplantation. A mascot is loaded, continuously, with its member's personality, judgement and daily state — a living proxy, and the group's reminder that proof and playfulness are not opposites (the mascots appear in Section VI).</div>
+      </div>
+    </div>
 
     <h2>ACKNOWLEDGMENT</h2>
     <p class="ack">The authors thank their partner institutions and collaborators in Kyoto, Paris and Los Angeles — several of whom remain unnamed here under confidentiality obligations — and the group's mascots, for services to morale.</p>
