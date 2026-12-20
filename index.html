@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K's System × AKEMI LABO — Verification Integrity | ksakemi.com</title>
+<meta name="description" content="K's System and AKEMI LABO: verification integrity for detection and AI systems. Decisions you can prove. Logs you can defend. Paris-Saclay / Japan / USA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ai:#0b1220; --kin:#c9a227; --kin2:#e6c65c; --shu:#c8402a;
+    --txt:#e9e6da; --sub:#9fb0c3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ai); color:var(--txt);
+    font-family:"Noto Sans JP",sans-serif; font-weight:300; line-height:1.9; overflow-x:hidden}
+  canvas#net{position:fixed; inset:0; z-index:0; opacity:.5; pointer-events:none}
+  .grid-bg{position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(rgba(159,176,195,.05) 1px, transparent 1px),
+               linear-gradient(90deg, rgba(159,176,195,.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%)}
+  .wrap{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:0 28px}
+  header{display:flex; justify-content:space-between; align-items:center; padding:26px 0 0}
+  .brand{display:flex; align-items:center; gap:14px}
+  .seal{width:46px; height:46px; background:var(--shu); color:#fff;
+    font-family:"Shippori Mincho",serif; font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    line-height:1.25; border-radius:3px; letter-spacing:.08em;
+    box-shadow:0 0 0 1px rgba(255,255,255,.15) inset}
+  .brand .name{font-family:"IBM Plex Mono",monospace; font-size:15px; letter-spacing:.14em}
+  .brand .name small{display:block; font-size:10px; letter-spacing:.3em; color:var(--sub)}
+  .status{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.18em;
+    color:var(--kin2); border:1px solid rgba(201,162,39,.55); padding:7px 14px; border-radius:999px;
+    background:rgba(201,162,39,.07); white-space:nowrap}
+  .status .dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--kin2); margin-right:8px; animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .hero{display:flex; gap:24px; padding:88px 0 64px}
+  .hero-main{flex:1}
+  .hero h1{font-family:"Cormorant Garamond",serif; font-weight:600;
+    font-size:clamp(38px,6.2vw,62px); line-height:1.25; letter-spacing:.01em}
+  .hero h1 .gold{color:var(--kin2)}
+  .hero .en{font-family:"IBM Plex Mono",monospace; font-size:clamp(12px,2vw,16px);
+    letter-spacing:.22em; color:var(--sub); margin-top:26px; text-transform:uppercase}
+  .hero .lead{margin-top:30px; font-size:16px; color:#cfd6cf; max-width:640px}
+  .v-text{writing-mode:vertical-rl; font-family:"Shippori Mincho",serif;
+    font-size:15px; letter-spacing:.5em; color:rgba(233,230,218,.5);
+    border-right:1px solid rgba(201,162,39,.35); padding-right:16px; height:fit-content}
+  .enso{width:120px; height:120px; margin-top:38px; opacity:.9}
+  section{padding:56px 0; border-top:1px solid rgba(159,176,195,.14)}
+  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:34px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace; color:var(--kin); font-size:13px; letter-spacing:.2em}
+  .sec-head h2{font-family:"Cormorant Garamond",serif; font-size:30px; font-weight:600; letter-spacing:.04em}
+  .sec-head .jp{font-family:"Shippori Mincho",serif; font-size:14px; letter-spacing:.3em; color:var(--sub)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+  .card{background:linear-gradient(160deg, rgba(22,38,63,.85), rgba(13,22,40,.9));
+    border:1px solid rgba(159,176,195,.16); border-radius:10px; padding:28px 26px;
+    position:relative; overflow:hidden}
+  .card::before{content:""; position:absolute; top:0; left:0; width:100%; height:3px;
+    background:linear-gradient(90deg, var(--kin), transparent 70%)}
+  .card h3{font-family:"Cormorant Garamond",serif; font-size:21px; font-weight:600; margin-bottom:12px; letter-spacing:.03em}
+  .card p{font-size:14px; color:#c3ccd4}
+  .card .tag{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.24em; color:var(--kin2); display:block; margin-bottom:14px}
+  .entities{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+  .entity{border:1px solid rgba(159,176,195,.16); border-radius:10px; padding:26px; background:rgba(16,28,51,.55)}
+  .entity .flag{font-size:22px}
+  .entity h3{font-family:"Cormorant Garamond",serif; font-size:20px; font-weight:600; margin:10px 0 6px}
+  .entity p{font-size:13.5px; color:#c3ccd4}
+  .badge{display:inline-block; margin-top:14px; font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+    letter-spacing:.16em; padding:5px 12px; border-radius:999px}
+  .badge.active{color:#8fd18b; border:1px solid rgba(143,209,139,.5); background:rgba(143,209,139,.08)}
+  .badge.prep{color:var(--kin2); border:1px solid rgba(201,162,39,.5); background:rgba(201,162,39,.08)}
+  .construction{text-align:center; padding:64px 24px; border:1px dashed rgba(201,162,39,.5);
+    border-radius:12px; background:rgba(201,162,39,.04)}
+  .construction .big{font-family:"Cormorant Garamond",serif; font-size:30px; letter-spacing:.18em; margin-bottom:10px; text-transform:uppercase}
+  .construction .jp2{font-family:"Shippori Mincho",serif; font-size:14px; letter-spacing:.4em; color:var(--sub)}
+  .construction p{margin-top:18px; font-size:14px; color:#c3ccd4}
+  footer{padding:44px 0 54px; border-top:1px solid rgba(159,176,195,.14); margin-top:8px}
+  footer .addr{font-size:14px; color:#c3ccd4}
+  footer .addr b{color:var(--txt); letter-spacing:.06em}
+  footer .mono{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.18em; color:var(--sub); margin-top:14px}
+
+  .hero-bg{position:relative; margin:0 -28px; padding:0 28px; overflow:hidden;
+    background:url('assets_kyoto_garden.jpg') center 38%/cover no-repeat}
+  .hero-bg::before{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(11,18,32,.82) 0%, rgba(11,18,32,.62) 45%, rgba(11,18,32,.93) 100%)}
+  .hero-bg .hero{position:relative; z-index:1}
+  .band{height:230px; margin:0 -28px; position:relative; overflow:hidden;
+    background:url('assets_kyoto_bamboo.jpg') center 30%/cover no-repeat}
+  .band::before{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(11,18,32,.88), rgba(11,18,32,.25) 50%, rgba(11,18,32,.88))}
+  .band .band-jp{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:"Shippori Mincho",serif; font-size:19px; letter-spacing:.6em; color:rgba(244,239,228,.92);
+    text-shadow:0 2px 14px rgba(0,0,0,.65); z-index:1}
+  footer .credit{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.08em; color:rgba(159,176,195,.75); margin-top:8px}
+  @media (max-width:640px){ .v-text{display:none} .hero{padding:56px 0 44px} }
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<div class="grid-bg"></div>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="seal">検証<br>完全</div>
+      <div class="name">K'S SYSTEM × AKEMI LABO<small>KSAKEMI.COM</small></div>
+    </div>
+    <div class="status"><span class="dot"></span>WEBSITE UNDER CONSTRUCTION</div>
+  </header>
+
+  <div class="hero-bg">
+  <div class="hero">
+    <div class="hero-main">
+      <h1>Decisions you can <span class="gold">prove</span>.<br>Logs you can defend.</h1>
+      <div class="en">Verification Integrity for Detection &amp; AI Systems</div>
+      <p class="lead">
+        K's System and AKEMI LABO research and develop a verification-integrity layer
+        for detection systems and AI: software that sits alongside existing, certified
+        systems — without replacing them — and makes every decision they produce
+        provable to regulators, insurers, and customers.
+      </p>
+      <svg class="enso" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle cx="50" cy="50" r="40" stroke="#c9a227" stroke-width="5"
+          stroke-linecap="round" stroke-dasharray="225 30" transform="rotate(120 50 50)" opacity="0.85"/>
+        <circle cx="50" cy="50" r="30" stroke="#9fb0c3" stroke-width="1" stroke-dasharray="3 6" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="v-text">検証の完全性</div>
+  </div>
+  </div>
+
+  <section id="activities">
+    <div class="sec-head">
+      <span class="no">01</span><h2>Activities</h2><span class="jp">活動内容</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">INTEGRITY LAYER</span>
+        <h3>Verification Integrity for Detection &amp; AI Systems</h3>
+        <p>An add-on integrity layer for industrial detection systems that continuously verifies the correctness of detection decisions and generates evidence records that can be presented to regulators, insurers, and customers.</p>
+      </div>
+      <div class="card">
+        <span class="tag">SAFETY-CRITICAL CONTROL</span>
+        <h3>Verification for Safety-Critical Control</h3>
+        <p>Theory and implementation of verification integrity — quantifying the reliability of safety judgements themselves — for safety-critical control systems, including aviation and nuclear applications.</p>
+      </div>
+      <div class="card">
+        <span class="tag">JOINT RESEARCH</span>
+        <h3>International Joint Research</h3>
+        <p>Joint research with Sorbonne Université LIP6 (France) and the University of Southern California's Institute for Creative Technologies (USA), building a research foundation that withstands third-party verification.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"><div class="band-jp">借景 — 京都</div></div>
+
+  <section id="entities">
+    <div class="sec-head">
+      <span class="no">02</span><h2>Entities</h2><span class="jp">法人</span>
+    </div>
+    <div class="entities">
+      <div class="entity">
+        <div class="flag">🇯🇵</div>
+        <h3>Japan — K's System / AKEMI LABO</h3>
+        <p>The research and development base. K's System Co., Ltd. and AKEMI LABO Inc. work together on research and product development.</p>
+        <span class="badge active">ACTIVE</span>
+      </div>
+      <div class="entity">
+        <div class="flag">🇫🇷</div>
+        <h3>France — K's System SAS</h3>
+        <p>Our French company, based in Paris-Saclay, for industrial pilots and business development in Europe.</p>
+        <span class="badge prep">IN PREPARATION</span>
+      </div>
+      <div class="entity">
+        <div class="flag">🇺🇸</div>
+        <h3>United States</h3>
+        <p>A US entity is being prepared for research collaboration and business development in the United States.</p>
+        <span class="badge prep">IN PREPARATION</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="construction">
+      <div class="big">Website Under Construction</div>
+      <div class="jp2">ウェブサイト作成中</div>
+      <p>This website is currently under construction. Please check back soon.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="addr"><b>Location</b> — Paris-Saclay, Orsay, France</div>
+    <div class="credit">PHOTOS: SHUGAKUIN IMPERIAL VILLA, KYOTO — SRP1998, VIA WIKIMEDIA COMMONS (CC BY-SA 4.0) / ARASHIYAMA BAMBOO GROVE (CC0)</div>
+    <div class="mono">© 2026 K'S SYSTEM CO., LTD. / AKEMI LABO INC. — KSAKEMI.COM</div>
+  </footer>
+
+</div>
+<script>
+  (function(){
+    var c=document.getElementById('net'), x=c.getContext('2d'), W, H, pts=[];
+    function rs(){ W=c.width=innerWidth; H=c.height=innerHeight; }
+    rs(); addEventListener('resize', rs);
+    for(var i=0;i<46;i++) pts.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+      vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28});
+    (function loop(){
+      x.clearRect(0,0,W,H);
+      pts.forEach(function(p){
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
+        x.fillStyle='rgba(201,162,39,.55)';
+        x.beginPath(); x.arc(p.x,p.y,1.4,0,7); x.fill();
+      });
+      for(var i=0;i<pts.length;i++) for(var j=i+1;j<pts.length;j++){
+        var a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x, a.y-b.y);
+        if(d<130){ x.strokeStyle='rgba(159,176,195,'+(0.14*(1-d/130))+')';
+          x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke(); }
+      }
+      requestAnimationFrame(loop);
+    })();
+  })();
+</script>
+</body>
+</html>
