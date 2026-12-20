@@ -160,11 +160,11 @@
   </div>
 
   <div class="abstract">
-    <b class="lead">Abstract—</b>The K's System Group — K's System Co., Ltd. and AKEMI LABO Inc., working as one joint structure — develops an independent <i>integrity layer</i> for safety-critical systems. Certified detection and AI systems already decide; what they cannot do is prove, to a third party, that their decisions were sound and that their records are complete. Our layer sits alongside the certified system without modifying it: it observes every signal and decision, independently verifies the judgement itself, and issues a signed proof record that regulators, insurers and customers can check. In simulation, we show that when records go missing selectively, the failure rate computed from the surviving logs can understate the true rate by up to 4.2 times — and that, under such missingness, the true rate cannot be uniquely recovered from the logs alone. The group's working thesis is simple: <i>algorithms become products.</i>
+    <b class="lead">Abstract—</b>The K's System Group — K's System Co., Ltd. and AKEMI LABO Inc., working as one joint structure — develops an independent <i>integrity layer</i> for safety-critical systems. Its main business is the security and safety design of AI in control — the AI no one sees: not the AI that talks on a screen, but the AI whose decisions leave the screen and become force and timing in aircraft, power plants and trains. Certified detection and AI systems already decide; what they cannot do is prove, to a third party, that their decisions were sound and that their records are complete. Our layer sits alongside the certified system without modifying it: it observes every signal and decision, independently verifies the judgement itself, and issues a signed proof record that regulators, insurers and customers can check. In simulation, we show that when records go missing selectively, the failure rate computed from the surviving logs can understate the true rate by up to 4.2 times — and that, under such missingness, the true rate cannot be uniquely recovered from the logs alone. The group's working thesis is simple: <i>algorithms become products.</i>
     <br><br><b class="lead">Background and problem—</b>The social background is a quiet shift of responsibility. Across aviation, energy, transport and medicine, safety judgements are increasingly delegated to certified detection systems and AI. Yet every mechanism by which society afterwards holds those judgements to account — accident investigation, regulatory audit, insurance assessment, litigation — reads one and the same artefact: the system's own log. That artefact is not neutral. It is written by the judged system itself, and its losses are selective rather than random: the entries that disappear are disproportionately the awkward ones. We show that, under such selective missingness, the failure rate computed from the surviving logs can understate the true rate several-fold — and that the true rate cannot be uniquely recovered from those logs alone. A society that automates judgement without automating proof is, in effect, grading its own homework.
     <br><br><b class="lead">What changes—</b>What changes with the group's work is the position of evidence. The operator no longer asks to be trusted: each decision carries an independently produced, signed proof record. A regulator can then audit without the operator's cooperation; an insurer can price risk on verified rather than reported rates; an accident investigator can distinguish <i>the system failed</i> from <i>the record failed</i>; and an engineer who approves an AI-executed computation signs evidence, not an assertion. Because the layer is added alongside the certified system and never modifies it, the change is available to systems already in service.
   </div>
-  <p class="terms"><b>Index Terms—</b>Verification integrity, safety-critical control, detection integrity, selective missingness, AI delegation, auditability, proof records.</p>
+  <p class="terms"><b>Index Terms—</b>AI control security, verification integrity, safety-critical control, detection integrity, selective missingness, AI delegation, auditability, proof records.</p>
 
   <div style="max-width:860px; margin:20px auto 0">
     <div class="figbox">
@@ -188,7 +188,7 @@
         <line x1="694" y1="71" x2="726" y2="71" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF1)"/>
         <rect x="732" y="38" width="298" height="66" rx="9" fill="#f9e9e4" stroke="#b23a26"/>
         <text x="748" y="66" fill="#b23a26" font-size="14" font-family="IBM Plex Mono, monospace">RECORDED RATE ≪ TRUE RATE</text>
-        <text x="748" y="88" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">understated by up to 4.2× (Section I, Fig. 2)</text>
+        <text x="748" y="88" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">understated by up to 4.2× (Section I, Fig. 3)</text>
         <text x="10" y="142" fill="#2f6f9f" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">B · WITH THE INTEGRITY LAYER — THE EVIDENCE IS PRODUCED INDEPENDENTLY</text>
         <rect x="10" y="156" width="210" height="66" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
         <text x="26" y="184" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">SIGNALS + DECISIONS</text>
@@ -216,6 +216,49 @@
     <h2>I. INTRODUCTION</h2>
     <p>Modern plants, vehicles and control rooms run on systems that detect, judge and act. When something goes wrong, the first question is always the same: <i>show me the record.</i> Yet the record is exactly where the weakness hides. Logs are written by the system being judged; entries can be lost, filtered or never written at all — and the losses are rarely random. The cases that disappear are disproportionately the awkward ones.</p>
     <p>We call the resulting problem <i>verification integrity</i>: not whether the system works, but whether its safety judgements can themselves be trusted, checked and proven. This profile summarises the group's approach, its evidence, and its record to date.</p>
+    <p>The AI the public knows lives on a screen. It writes, draws and answers; when it errs, the error is a sentence, and a sentence can be retracted. The AI this group works on is of another kind. Beyond the screen there is <i>control</i>: the layer that turns a judgement into force and timing — into a rudder deflection, a control-rod position, a motor torque. Aircraft, nuclear plants, high-speed trains and submarines are moved not by the celebrated brain alone, but by these unglamorous hands, feet and nerves, and by the feedback loops that check, many times a second, whether reality still matches the command.</p>
+    <p>This invisibility is itself a security problem. A control path that nobody watches is a path nobody defends: commands can be spoofed, sensor feedback falsified and safety interlocks quietly bypassed, while the screen above still reports that all is well. When a screen-bound AI is wrong, someone can say so; when a control AI is wrong, something <i>happens</i>. The group's main business is therefore the design of security and safety for AI in control — algorithms that watch the control path itself: what was commanded, what was physically done, and whether the two agree.</p>
+
+    <div class="spanall">
+      <div class="figbox">
+        <svg viewBox="0 0 1040 316" role="img" aria-label="Screen-bound AI versus control-connected AI">
+          <defs>
+            <marker id="arwF2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55648a"/></marker>
+          </defs>
+          <text x="10" y="24" fill="#55648a" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">A · SCREEN-BOUND AI — THE EXCHANGE ENDS IN WORDS</text>
+          <rect x="10" y="38" width="170" height="62" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="26" y="64" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">HUMAN</text>
+          <text x="26" y="86" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">asks · prompts · reads</text>
+          <line x1="184" y1="69" x2="216" y2="69" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF2)"/>
+          <rect x="222" y="38" width="260" height="62" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="238" y="64" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">AI ON THE SCREEN</text>
+          <text x="238" y="86" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">answers — in words and images only</text>
+          <path d="M540,44 l14,10 M540,64 l14,10 M540,84 l14,10" stroke="#b23a26" stroke-width="2.4"/>
+          <text x="580" y="64" fill="#b23a26" font-size="13" font-family="IBM Plex Mono, monospace">THE WALL</text>
+          <text x="580" y="86" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">words come back; no machine moves. An error is a sentence — it can be retracted.</text>
+          <text x="10" y="140" fill="#2f6f9f" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">B · CONTROL-CONNECTED AI — THE OUTPUT LEAVES THE SCREEN AND MOVES REALITY</text>
+          <rect x="10" y="154" width="190" height="62" rx="9" fill="#ffffff" stroke="#7fb6cf"/>
+          <text x="26" y="180" fill="#2f6f9f" font-size="14" font-family="IBM Plex Mono, monospace">AI</text>
+          <text x="26" y="202" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">judges · decides · commands</text>
+          <line x1="204" y1="185" x2="236" y2="185" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF2)"/>
+          <rect x="242" y="154" width="238" height="62" rx="9" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.4"/>
+          <text x="258" y="180" fill="#8a680d" font-size="14" font-family="IBM Plex Mono, monospace">CONTROL</text>
+          <text x="258" y="202" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">force &amp; timing — safety is confirmed here</text>
+          <line x1="484" y1="185" x2="516" y2="185" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF2)"/>
+          <rect x="522" y="154" width="208" height="62" rx="9" fill="#ffffff" stroke="#b9c4d4"/>
+          <text x="538" y="180" fill="#2b3a55" font-size="14" font-family="IBM Plex Mono, monospace">ACTUATOR</text>
+          <text x="538" y="202" fill="#55648a" font-size="11" font-family="Noto Sans JP, sans-serif">motor · valve · rudder · hydraulics</text>
+          <line x1="734" y1="185" x2="766" y2="185" stroke="#75839c" stroke-width="1.6" marker-end="url(#arwF2)"/>
+          <rect x="772" y="154" width="258" height="62" rx="9" fill="#2b3a55" stroke="#2b3a55"/>
+          <text x="788" y="180" fill="#ffffff" font-size="14" font-family="IBM Plex Mono, monospace">THE REAL MACHINE</text>
+          <text x="788" y="202" fill="#c9d4e6" font-size="11" font-family="Noto Sans JP, sans-serif">aircraft · nuclear plant · train · submarine</text>
+          <path d="M 900 216 L 900 252 L 110 252 L 110 220" fill="none" stroke="#2f6f9f" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arwF2)"/>
+          <text x="505" y="246" fill="#2f6f9f" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">SENSORS MEASURE — DEVIATIONS ARE CORRECTED (FEEDBACK)</text>
+          <text x="520" y="292" fill="#b23a26" font-size="12.5" font-family="IBM Plex Mono, monospace" text-anchor="middle" letter-spacing="2">AN ERROR HERE IS NOT A SENTENCE BUT AN EVENT — THIS PATH IS WHERE THE GROUP WORKS</text>
+        </svg>
+        <div class="figcap"><b>Fig. 2.</b> Two kinds of AI. (A) Screen-bound AI: the exchange begins and ends in words, and no machine moves. (B) Control-connected AI: the output leaves the screen and becomes physical force, checked by feedback — so its security and safety must be designed, not assumed. The group's main business is the second kind: the AI no one sees.</div>
+      </div>
+    </div>
 
     <div class="callout">
       <div class="n">4.2×</div>
@@ -250,7 +293,7 @@
           <text x="650" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION C</text>
           <text x="860" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION D</text>
         </svg>
-        <div class="figcap"><b>Fig. 2.</b> How far the recorded failure rate understates the true rate under selective missingness, by condition (simulation: 200,000 events, 30 runs). Under such missingness the true rate is not uniquely identifiable from the surviving logs alone — the gap cannot be closed by better statistics on the same records, only by an independent record.</div>
+        <div class="figcap"><b>Fig. 3.</b> How far the recorded failure rate understates the true rate under selective missingness, by condition (simulation: 200,000 events, 30 runs). Under such missingness the true rate is not uniquely identifiable from the surviving logs alone — the gap cannot be closed by better statistics on the same records, only by an independent record.</div>
       </div>
     </div>
 
@@ -298,7 +341,7 @@
           <path d="M 370 274 L 370 322 L 524 322 L 524 280" fill="none" stroke="#b23a26" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arw)"/>
           <text x="447" y="342" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">DISCREPANCY → ALERT TO OPERATOR</text>
         </svg>
-        <div class="figcap"><b>Fig. 3.</b> The integrity layer sits alongside the certified system. It never replaces it: operation remains with the certified system, evidence with the layer.</div>
+        <div class="figcap"><b>Fig. 4.</b> The integrity layer sits alongside the certified system. It never replaces it: operation remains with the certified system, evidence with the layer.</div>
       </div>
     </div>
 
@@ -341,7 +384,7 @@
           <rect x="10" y="146" width="1020" height="38" rx="9" fill="#fdf3d3" stroke="#a97e12" stroke-width="1.3"/>
           <text x="520" y="171" fill="#8a680d" font-size="14" font-family="IBM Plex Mono, monospace" text-anchor="middle" letter-spacing="2">ONE INTEGRITY LAYER — OBSERVE · VERIFY · PROVE</text>
         </svg>
-        <div class="figcap"><b>Fig. 4.</b> The group's four lines of activity. Different domains, one foundation: every line rests on the same integrity layer, and every result is issued as a record a third party can check.</div>
+        <div class="figcap"><b>Fig. 5.</b> The group's four lines of activity. Different domains, one foundation: every line rests on the same integrity layer, and every result is issued as a record a third party can check.</div>
       </div>
     </div>
 
@@ -380,7 +423,7 @@
           <text x="950" y="132" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">Experiments at scale</text>
           <text x="950" y="150" fill="#55648a" font-size="11.5" font-family="Noto Sans JP, sans-serif" text-anchor="middle">US national testbed</text>
         </svg>
-        <div class="figcap"><b>Fig. 5.</b> The record to date, 2024–2027. Partner institutions are described rather than named, in respect of confidentiality obligations; the ONR Global programme is named with its sponsor's visibility in mind.</div>
+        <div class="figcap"><b>Fig. 6.</b> The record to date, 2024–2027. Partner institutions are described rather than named, in respect of confidentiality obligations; the ONR Global programme is named with its sponsor's visibility in mind.</div>
       </div>
     </div>
 
@@ -412,7 +455,7 @@
           <path d="M 506 129 L 506 172 L 150 172 L 150 133" fill="none" stroke="#b23a26" stroke-width="1.3" stroke-dasharray="5 5" marker-end="url(#arwF6)"/>
           <text x="328" y="192" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">DAILY STATE, LOADED CONTINUOUSLY</text>
         </svg>
-        <div class="figcap"><b>Fig. 6.</b> Character transplantation. A mascot is loaded, continuously, with its member's personality, judgement and daily state — a living proxy, and the group's reminder that proof and playfulness are not opposites (the mascots appear in Section VI).</div>
+        <div class="figcap"><b>Fig. 7.</b> Character transplantation. A mascot is loaded, continuously, with its member's personality, judgement and daily state — a living proxy, and the group's reminder that proof and playfulness are not opposites (the mascots appear in Section VI).</div>
       </div>
     </div>
 
