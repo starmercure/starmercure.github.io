@@ -1,78 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — K's System × AKEMI LABO</title>
-<meta name="description" content="Contact K's System and AKEMI LABO — verification integrity for safety-critical systems. Kyoto / Paris-Saclay / Los Angeles.">
+<title>Manuscript Submission — お問い合わせ（原稿投稿）| K's System Group</title>
+<meta name="description" content="K's System Groupへのお問い合わせ投稿フォーム。Submit an inquiry to the K's System Group editorial office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#faf6ec; --panel:#fffdf7; --ink:#2b3a55; --body:#33415e; --sub:#55648a;
-    --line:rgba(43,58,85,.16); --kin:#a97e12; --kin2:#8a680d; --sky:#256089;
-  }
+  :root{ --bg1:#f3ecff; --bg2:#e8f3fb; --paper:#fffef9; --ink:#233250; --body:#2f3d5c; --sub:#4d5d80;
+    --line:rgba(35,50,80,.28); --line2:rgba(35,50,80,.14); --kin2:#85620c; --sky:#256089; }
   *{margin:0; padding:0; box-sizing:border-box}
-  body{background:linear-gradient(180deg,#f3ecff 0%, #e8f3fb 30%, var(--paper) 68%); color:var(--body);
-    font-family:"Noto Sans JP",sans-serif; font-weight:400; line-height:1.9; min-height:100vh}
-  .wrap{max-width:760px; margin:0 auto; padding:44px 24px 70px}
-  .back{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.22em; color:var(--sky); text-decoration:none}
-  .back:hover{text-decoration:underline}
-  .kicker{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.34em; color:var(--kin2); margin-top:38px}
-  h1{font-family:"Cormorant Garamond",serif; font-size:44px; font-weight:600; color:var(--ink); line-height:1.15; margin-top:10px}
-  h1 .jp{font-family:"Shippori Mincho",serif; font-size:19px; letter-spacing:.2em; color:var(--sub); margin-left:10px}
-  .lead{margin-top:16px; font-size:15px}
-  form{margin-top:34px; background:var(--panel); border:1px solid var(--line); border-radius:12px;
-    box-shadow:0 6px 24px rgba(43,58,85,.06); padding:32px 34px 36px}
-  label{display:block; font-size:13px; font-weight:600; color:var(--ink); margin:20px 0 6px}
-  label:first-of-type{margin-top:0}
-  label .req{color:#b03a2e; font-weight:700}
-  label .en{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.18em; color:var(--sub); margin-left:8px; font-weight:400}
-  input, textarea{width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff;
-    border:1px solid var(--line); border-radius:8px; padding:11px 14px}
-  input:focus, textarea:focus{outline:2px solid rgba(37,96,137,.45); outline-offset:1px}
-  textarea{min-height:170px; resize:vertical}
-  button{margin-top:28px; width:100%; font:inherit; font-size:16px; font-weight:700; letter-spacing:.08em;
-    color:#fff; background:var(--sky); border:none; border-radius:8px; padding:14px 20px; cursor:pointer}
-  button:hover{background:#1d4f73}
-  .note{margin-top:18px; font-size:12.5px; color:var(--sub)}
-  footer{margin-top:44px; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.14em; color:var(--sub)}
+  body{ background:linear-gradient(180deg,var(--bg1),var(--bg2) 40%,#faf6ec);
+    color:var(--body); font-family:"Noto Serif","Noto Sans JP",serif; line-height:1.75; padding:34px 16px 60px }
+  .sheet{ max-width:760px; margin:0 auto; background:var(--paper); border:1px solid var(--line2);
+    box-shadow:0 18px 60px rgba(35,50,80,.14); padding:42px 48px 36px }
+  @media (max-width:640px){ .sheet{padding:28px 20px} }
+  .mast{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.18em; color:var(--sub);
+    border-bottom:3px double var(--ink); padding-bottom:10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px }
+  .mast b{color:var(--ink)}
+  h1{ font-family:"Cormorant Garamond",serif; font-size:clamp(28px,5vw,38px); color:var(--ink); text-align:center; margin-top:28px; line-height:1.2 }
+  .jp{ font-family:"Shippori Mincho",serif; text-align:center; letter-spacing:.3em; color:var(--kin2); margin-top:8px; padding-left:.3em }
+  .intro{ font-size:14px; text-align:justify; margin:22px 0 6px }
+  form{ margin-top:14px }
+  label{ display:block; font-size:14px; font-weight:700; color:var(--ink); margin:18px 0 6px }
+  label .en{ font-family:"IBM Plex Mono",monospace; font-weight:400; font-size:10.5px; letter-spacing:.14em; color:var(--sky); margin-left:8px }
+  input, textarea{ width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff;
+    border:1px solid var(--line); border-radius:6px; padding:11px 13px }
+  input:focus, textarea:focus{ outline:2px solid var(--sky); outline-offset:1px }
+  textarea{ min-height:170px; resize:vertical }
+  button{ margin-top:26px; width:100%; font:inherit; font-size:16px; font-weight:700; letter-spacing:.06em;
+    color:#fff; background:var(--ink); border:none; border-radius:6px; padding:14px; cursor:pointer }
+  button:hover{ background:#31436b }
+  .note{ font-size:12.5px; color:var(--sub); margin-top:16px; text-align:justify }
+  .back{ text-align:center; margin-top:26px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em }
+  .back a{ color:var(--sky); text-decoration:none } .back a:hover{ text-decoration:underline }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="index.html">← BACK TO HOME</a>
-  <div class="kicker">K'S SYSTEM × AKEMI LABO</div>
-  <h1>Contact<span class="jp">お問い合わせ</span></h1>
-  <p class="lead">For research collaboration, product inquiries, media and other questions, please use the form below. Messages are delivered to our office and we will reply by email.<br>研究協力・製品・取材などのお問い合わせは、以下のフォームからお送りください。担当よりメールでご返信いたします。</p>
+<div class="sheet">
+  <div class="mast"><span><b>KSAKEMI.COM</b></span><span>MANUSCRIPT SUBMISSION SYSTEM</span></div>
+  <h1>Submit an Inquiry</h1>
+  <div class="jp">お問い合わせ ― 原稿投稿</div>
+  <p class="intro">当グループへのお問い合わせは、本誌の「原稿」として受け付けます。ご投稿いただくと編集部が受理し、編集長 KEIKO の確認（査読）のうえ、通常2〜3営業日以内にメールでご返信いたします。研究・事業に関するご相談、取材、その他のご連絡もこちらからどうぞ。Inquiries are received as manuscripts: the editorial office (Editor-in-Chief: KEIKO) reviews each submission and replies by email, normally within two to three business days.</p>
 
   <form action="https://formsubmit.co/kssysteminc@gmail.com" method="POST">
     <input type="hidden" name="_subject" value="[ksakemi.com] New inquiry / お問い合わせ">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" value="http://ksakemi.com/thanks.html">
+    <input type="hidden" name="_autoresponse" value="Thank you for your submission to the K's System Group. / K's System Group へご投稿ありがとうございます。Your manuscript (inquiry) has been received by our editorial office and is now UNDER REVIEW. Editor-in-Chief KEIKO will verify its contents personally, and we will reply by email in due course (normally within 2-3 business days). / ご投稿は編集部で受理され、現在 UNDER REVIEW（確認中）です。編集長 KEIKO が内容を確認のうえ、通常2〜3営業日以内にメールでご返信いたします。— K's System Group (K's System Co., Ltd. / AKEMI LABO Inc.) https://ksakemi.com">
     <input type="text" name="_honey" style="display:none">
 
-    <label for="f-name">お名前<span class="req">*</span><span class="en">NAME</span></label>
-    <input id="f-name" type="text" name="name" required autocomplete="name">
+    <label for="f-name">お名前<span class="en">CORRESPONDING AUTHOR</span></label>
+    <input id="f-name" type="text" name="お名前" required>
 
-    <label for="f-org">ご所属<span class="en">ORGANIZATION</span></label>
-    <input id="f-org" type="text" name="organization" autocomplete="organization">
+    <label for="f-org">ご所属（任意）<span class="en">AFFILIATION</span></label>
+    <input id="f-org" type="text" name="ご所属">
 
-    <label for="f-email">メールアドレス<span class="req">*</span><span class="en">EMAIL</span></label>
-    <input id="f-email" type="email" name="email" required autocomplete="email">
+    <label for="f-email">メールアドレス<span class="en">EMAIL</span></label>
+    <input id="f-email" type="email" name="email" required>
 
-    <label for="f-subject">件名<span class="req">*</span><span class="en">SUBJECT</span></label>
-    <input id="f-subject" type="text" name="subject" required>
+    <label for="f-subject">件名<span class="en">MANUSCRIPT TITLE</span></label>
+    <input id="f-subject" type="text" name="件名" required>
 
-    <label for="f-message">お問い合わせ内容<span class="req">*</span><span class="en">MESSAGE</span></label>
-    <textarea id="f-message" name="message" required></textarea>
+    <label for="f-body">お問い合わせ内容<span class="en">MANUSCRIPT BODY</span></label>
+    <textarea id="f-body" name="お問い合わせ内容" required></textarea>
 
-    <button type="submit">送信する — Send</button>
-    <p class="note">ご入力いただいた情報は、お問い合わせへの返信のためにのみ使用します。 / Your information is used only to reply to your inquiry.</p>
+    <button type="submit">投稿する — Submit Manuscript</button>
+    <p class="note">ご入力いただいた個人情報は、お問い合わせへの回答の目的にのみ使用します。Personal information is used solely to respond to your inquiry.</p>
   </form>
 
-  <footer>© 2026 K'S SYSTEM CO., LTD. / AKEMI LABO INC. — KSAKEMI.COM</footer>
+  <div class="back"><a href="index.html">← BACK TO THE CURRENT ISSUE（トップページへ戻る）</a></div>
 </div>
 </body>
 </html>

@@ -106,6 +106,22 @@
   footer .links a{color:var(--sky); text-decoration:none}
   footer .links a:hover{text-decoration:underline}
   footer .credit{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; color:var(--sub); margin-top:12px}
+
+  /* ---------- reviewer comments & citation ---------- */
+  .reviews{border-top:3px double var(--ink); margin-top:34px; padding-top:22px}
+  .reviews h2{font-size:15.5px; font-weight:700; color:var(--ink); letter-spacing:.05em; text-align:center; margin-bottom:6px}
+  .reviews .sub{text-align:center; font-size:12px; color:var(--sub); margin-bottom:18px}
+  .revgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  @media (max-width:860px){ .revgrid{grid-template-columns:1fr} }
+  .rev{border:1px solid var(--line2); background:#fff; padding:14px 16px}
+  .rev .who{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.2em; color:var(--sky); margin-bottom:8px}
+  .rev p{font-size:13px; font-style:italic; text-align:justify}
+  .decision{margin-top:20px; border:1.5px solid #2f6f50; background:#eef7ee; padding:14px 18px; font-size:14px; text-align:justify}
+  .decision b{color:#2f6f50}
+  .citebox{margin-top:22px; border:1px dashed var(--line); padding:14px 18px; text-align:left}
+  .citebox .h{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.22em; color:var(--sky); margin-bottom:7px}
+  .citebox p{font-size:13.5px}
+  .citebox .doi{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--sub); margin-top:6px}
 </style>
 </head>
 <body>
@@ -266,9 +282,34 @@
     </div>
   </div>
 
+  <div class="reviews">
+    <h2>VII. REVIEWER COMMENTS</h2>
+    <div class="sub">本サイトの編集プロセスに寄せられた査読コメント — Comments received during this website's editorial review</div>
+    <div class="revgrid">
+      <div class="rev">
+        <div class="who">REVIEWER #1</div>
+        <p>"The integrity-layer concept is convincing, and the 4.2× missingness result deserves wide attention. The argument that a judgement must itself be verifiable is the paper's — and the company's — real contribution."</p>
+      </div>
+      <div class="rev">
+        <div class="who">REVIEWER #2</div>
+        <p>"The mascots are unusually cute for a safety-critical systems paper, which this reviewer regards with suspicion and delight in equal measure. More experimental detail on the character transplant (Section V) is requested in the next revision."</p>
+      </div>
+      <div class="rev">
+        <div class="who">REVIEWER #3</div>
+        <p>"Accept with minor revisions. The revisions being: more acorns, and a photograph of the toy poodle in the next issue. The science, regrettably for this reviewer's critical reputation, appears sound."</p>
+      </div>
+    </div>
+    <div class="decision"><b>EDITOR'S DECISION — ACCEPTED.</b> The Editor-in-Chief (KEIKO) has verified this manuscript personally, sniffed out two missing log entries in the process, and approved it for publication. The requested acorns have been added to the revision plan.</div>
+  </div>
+
   <footer>
     <div class="ent"><b>K's System Group</b> — K's System Co., Ltd. (Japan) · AKEMI LABO Inc. (Japan) · K's System SAS (Paris-Saclay, France — registration in progress)</div>
-    <div class="links"><a href="contact.html">CONTACT — お問い合わせ</a></div>
+    <div class="citebox">
+      <div class="h">HOW TO CITE THIS WEBSITE</div>
+      <p>T. Tanaka, K. Tanaka, and A. Takahashi, "K's System Group: Verification Integrity for Safety-Critical Systems," <i>ksakemi.com</i>, Vol. 1, No. 1, December 2026.</p>
+      <div class="doi">Companion preprint: doi:10.5281/zenodo.25434479 · Next issue: Vol. 1, No. 2 — Christmas Special</div>
+    </div>
+    <div class="links"><a href="contact.html">SUBMIT AN INQUIRY — お問い合わせ</a> &nbsp;·&nbsp; <a href="errata.html">ERRATA &amp; ADDENDA — 正誤表と追補</a> &nbsp;·&nbsp; <a href="christmas.html">VOL. 1, NO. 2 — CHRISTMAS SPECIAL</a></div>
     <div class="credit">© 2026 K'S SYSTEM CO., LTD. / AKEMI LABO INC. — KSAKEMI.COM · MANUSCRIPT PREPARED IN KYOTO</div>
   </footer>
 

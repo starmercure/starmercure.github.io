@@ -1,35 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thank You — K's System × AKEMI LABO</title>
+<title>Manuscript Received — 受理しました | K's System Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{ --paper:#faf6ec; --ink:#2b3a55; --body:#33415e; --sub:#55648a; --kin2:#8a680d; --sky:#256089; }
+  :root{ --bg1:#f3ecff; --bg2:#e8f3fb; --paper:#fffef9; --ink:#233250; --body:#2f3d5c; --sub:#4d5d80;
+    --line:rgba(35,50,80,.28); --line2:rgba(35,50,80,.14); --kin2:#85620c; --sky:#256089; }
   *{margin:0; padding:0; box-sizing:border-box}
-  body{background:linear-gradient(180deg,#f3ecff 0%, #e8f3fb 30%, var(--paper) 68%); color:var(--body);
-    font-family:"Noto Sans JP",sans-serif; font-weight:400; line-height:1.9; min-height:100vh}
-  .wrap{max-width:760px; margin:0 auto; padding:70px 24px; text-align:center}
-  .kicker{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.34em; color:var(--kin2)}
-  h1{font-family:"Cormorant Garamond",serif; font-size:46px; font-weight:600; color:var(--ink); margin-top:14px}
-  .jp{font-family:"Shippori Mincho",serif; font-size:20px; letter-spacing:.2em; color:var(--sub); margin-top:8px}
-  p{margin-top:22px; font-size:15px}
-  a.btn{display:inline-block; margin-top:34px; font-family:"IBM Plex Mono",monospace; font-size:12px;
-    letter-spacing:.22em; color:var(--sky); text-decoration:none; border:1px solid rgba(37,96,137,.4);
-    border-radius:8px; padding:12px 26px}
-  a.btn:hover{background:rgba(37,96,137,.08)}
+  body{ background:linear-gradient(180deg,var(--bg1),var(--bg2) 40%,#faf6ec);
+    color:var(--body); font-family:"Noto Serif","Noto Sans JP",serif; line-height:1.8; padding:34px 16px 60px }
+  .sheet{ max-width:680px; margin:0 auto; background:var(--paper); border:1px solid var(--line2);
+    box-shadow:0 18px 60px rgba(35,50,80,.14); padding:42px 48px 36px; text-align:center }
+  @media (max-width:640px){ .sheet{padding:28px 20px} }
+  .mast{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.18em; color:var(--sub);
+    border-bottom:3px double var(--ink); padding-bottom:10px; text-align:left }
+  .mast b{color:var(--ink)}
+  .stamp{ display:inline-block; margin-top:30px; border:2.5px solid rgba(47,111,80,.8); color:#2f6f50; border-radius:7px;
+    font-family:"IBM Plex Mono",monospace; font-size:14px; letter-spacing:.3em; padding:8px 18px 8px calc(18px + .3em); transform:rotate(-3deg) }
+  h1{ font-family:"Cormorant Garamond",serif; font-size:clamp(30px,5vw,40px); color:var(--ink); margin-top:20px }
+  .jp{ font-family:"Shippori Mincho",serif; letter-spacing:.3em; color:var(--kin2); margin-top:8px; padding-left:.3em }
+  p{ font-size:14.5px; margin-top:18px; text-align:justify }
+  .status{ font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; color:var(--sky); margin-top:16px }
+  .back{ margin-top:28px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em }
+  .back a{ color:var(--sky); text-decoration:none } .back a:hover{ text-decoration:underline }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="kicker">K'S SYSTEM × AKEMI LABO</div>
-  <h1>Thank You</h1>
-  <div class="jp">お問い合わせを受け付けました</div>
-  <p>Your message has been received. We will reply by email in due course.<br>内容を確認のうえ、担当よりメールでご返信いたします。</p>
-  <a class="btn" href="index.html">← BACK TO HOME</a>
+<div class="sheet">
+  <div class="mast"><span><b>KSAKEMI.COM</b> — EDITORIAL OFFICE</span></div>
+  <div class="stamp">RECEIVED</div>
+  <h1>Manuscript Received</h1>
+  <div class="jp">原稿を受理しました</div>
+  <p>ご投稿ありがとうございます。お問い合わせは編集部で受理されました。編集長 KEIKO の確認（査読）のうえ、通常2〜3営業日以内に、ご記入のメールアドレスへご返信いたします。Thank you for your submission. Your inquiry has been received by our editorial office; after the Editor-in-Chief's review, we will reply by email, normally within two to three business days.</p>
+  <div class="status">STATUS: UNDER REVIEW</div>
+  <div class="back"><a href="index.html">← BACK TO THE CURRENT ISSUE（トップページへ戻る）</a></div>
 </div>
 </body>
 </html>
