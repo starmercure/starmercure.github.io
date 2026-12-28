@@ -53,6 +53,19 @@
   .authors sup{font-size:11px; color:var(--sky)}
   .affil{margin-top:10px; font-size:12.5px; color:var(--sub); line-height:1.7}
   .affil sup{color:var(--sky)}
+  .affil .a-line{line-height:1.65}
+  .orcid{margin-top:9px}
+  .orcid-ic{display:inline-block; width:15px; height:15px; border-radius:50%; background:#a6ce39; color:#fff;
+    font-family:"Noto Sans JP",sans-serif; font-size:8.5px; font-weight:700; line-height:15px; text-align:center;
+    vertical-align:-2.5px; margin-right:4px; letter-spacing:0}
+  .offices{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:15px}
+  .office{flex:1 1 300px; max-width:440px; border:1px solid var(--line2); background:rgba(35,50,80,.02);
+    padding:11px 16px 12px; text-align:center}
+  .office-label{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.22em; color:var(--ink); font-weight:500}
+  .office-sub{font-size:11px; font-style:italic; color:var(--sub); margin-top:2px}
+  .office-addr{font-size:12.5px; color:var(--body); line-height:1.65; margin-top:5px}
+  .corr{margin-top:13px}
+  .corr .env{color:var(--sky); margin-right:4px}
   .received{margin-top:16px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; color:var(--sub)}
 
   /* ---------- abstract ---------- */
@@ -148,13 +161,23 @@
     <div class="papertitle">Verification Integrity for Safety-Critical Systems:<br>An Independent Integrity Layer That Observes, Verifies, and Proves the Decisions of Certified Systems</div>
     <div class="authors">Taku Tanaka<sup>1</sup>, Keiko Tanaka<sup>2</sup>, and Akemi Takahashi<sup>3</sup></div>
     <div class="affil">
-      <sup>1</sup>Kyoto University; K's System Inc. &nbsp;·&nbsp;
-      <sup>2</sup>K's System Inc. (President) &nbsp;·&nbsp;
-      <sup>3</sup>AKEMI LABO Inc. (Representative Director)<br>
-      ORCID: <a href="https://orcid.org/0009-0008-8546-4889" style="color:var(--sky)">T. Tanaka 0009-0008-8546-4889</a> · <a href="https://orcid.org/0009-0003-7679-8186" style="color:var(--sky)">K. Tanaka 0009-0003-7679-8186</a><br>
-      Japan office (registered address of AKEMI LABO Inc.): 2F, Ultimate Meieki 1st, 3-4-10 Meieki, Nakamura-ku, Nagoya, Aichi 450-0002, Japan — 〒450-0002 名古屋市中村区名駅三丁目4番10号 アルティメイト名駅1st 2階<br>
-      France office: K's System SAS (registration in progress), c/o WIPSE — SPL Welcome in Paris-Saclay Entreprises, 21 rue Jean Rostand, Parc Club Orsay Université, 91400 Orsay, France<br>
-      Corresponding author: Keiko Tanaka, via the <a href="contact.html" style="color:var(--sky)">contact form</a>.
+      <div class="a-line"><sup>1</sup>Kyoto University; K's System Inc.</div>
+      <div class="a-line"><sup>2</sup>K's System Inc. (President)</div>
+      <div class="a-line"><sup>3</sup>AKEMI LABO Inc. (Representative Director)</div>
+      <div class="orcid"><span class="orcid-ic">iD</span><a href="https://orcid.org/0009-0008-8546-4889" style="color:var(--sky)">T. Tanaka 0009-0008-8546-4889</a> &nbsp;·&nbsp; <span class="orcid-ic">iD</span><a href="https://orcid.org/0009-0003-7679-8186" style="color:var(--sky)">K. Tanaka 0009-0003-7679-8186</a></div>
+      <div class="offices">
+        <div class="office">
+          <div class="office-label">🇯🇵 JAPAN OFFICE</div>
+          <div class="office-sub">Registered address of AKEMI LABO Inc.</div>
+          <div class="office-addr">2F, Ultimate Meieki 1st, 3-4-10 Meieki, Nakamura-ku,<br>Nagoya, Aichi 450-0002, Japan<br>〒450-0002 名古屋市中村区名駅三丁目4番10号<br>アルティメイト名駅1st 2階</div>
+        </div>
+        <div class="office">
+          <div class="office-label">🇫🇷 FRANCE OFFICE</div>
+          <div class="office-sub">K's System SAS (registration in progress), c/o WIPSE</div>
+          <div class="office-addr">SPL Welcome in Paris-Saclay Entreprises,<br>21 rue Jean Rostand, Parc Club Orsay Université,<br>91400 Orsay, France</div>
+        </div>
+      </div>
+      <div class="corr"><span class="env">✉</span>Corresponding author: Keiko Tanaka, via the <a href="contact.html" style="color:var(--sky)">contact form</a>.</div>
     </div>
     <div class="received">RECEIVED 20 DECEMBER 2026 · PUBLISHED AT KSAKEMI.COM · THIS PROFILE IS PRESENTED IN THE FORM OF A PAPER — THE AUTHORS ARE RESEARCHERS</div>
   </div>
