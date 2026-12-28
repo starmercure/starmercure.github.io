@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verification Integrity Engine — Public Test Version — AKEMI LABO</title>
+<meta name="description" content="The Verification Integrity Engine computes how far an observed rate is actually backed by evidence: observed rate, coverage, and the logical upper and lower bounds the true rate must lie in when records are missing or unconfirmed. A public test version from AKEMI LABO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#f3ecff; --bg2:#e8f3fb; --paper:#fffef9; --ink:#233250; --body:#2f3d5c; --sub:#4d5d80;
+    --line:rgba(35,50,80,.28); --line2:rgba(35,50,80,.14);
+    --kin:#a97e12; --kin2:#85620c; --sky:#256089; --red:#b23a26; --teal:#1e7a6d;
+  }
+  *{margin:0; padding:0; box-sizing:border-box}
+  body{
+    background:linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 34%, #faf6ec 75%);
+    color:var(--body); font-family:"Noto Serif","Noto Sans JP",serif; font-weight:400;
+    line-height:1.75; overflow-x:hidden; padding:34px 16px 60px;
+  }
+  .sheet{
+    position:relative; z-index:1; max-width:1060px; margin:0 auto; background:var(--paper);
+    border:1px solid var(--line2); box-shadow:0 18px 60px rgba(35,50,80,.14);
+    padding:46px 58px 40px;
+  }
+  @media (max-width:760px){ .sheet{padding:30px 22px} }
+  .mast{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.18em; color:var(--sub);
+    border-bottom:3px double var(--ink); padding-bottom:10px}
+  .mast b{color:var(--ink)}
+  .titleblock{text-align:center; padding:34px 10px 6px}
+  .group-en{font-family:"Cormorant Garamond",serif; font-size:clamp(30px,4.6vw,44px); font-weight:700;
+    color:var(--ink); letter-spacing:.015em; line-height:1.12}
+  .papertitle{font-family:"Noto Serif",serif; font-size:clamp(18px,2.5vw,23px); font-weight:600; color:var(--ink);
+    line-height:1.45; max-width:840px; margin:22px auto 0}
+  .authors{margin-top:20px; font-size:16.5px; color:var(--ink)}
+  .authors sup{font-size:11px; color:var(--sky)}
+  .received{margin-top:14px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; color:var(--sub)}
+  .abstract{max-width:860px; margin:26px auto 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:18px 6px; font-size:14.5px; text-align:justify}
+  .abstract b.lead{color:var(--ink)}
+  .cols{columns:2; column-gap:40px; column-rule:1px solid var(--line2); margin-top:28px}
+  @media (max-width:760px){ .cols{columns:1} }
+  .cols p{font-size:14.5px; text-align:justify; margin-bottom:12px}
+  .cols h2{font-family:"Noto Serif",serif; font-size:15.5px; font-weight:700; color:var(--ink);
+    letter-spacing:.05em; text-align:center; margin:22px 0 12px; break-after:avoid}
+  .cols h2:first-child{margin-top:0}
+  .spanall{column-span:all; margin:18px 0 6px}
+  .figbox{border:1px solid var(--line2); background:#fff; padding:16px 14px 10px}
+  .figbox svg{width:100%; height:auto; display:block}
+  .figcap{font-size:12.5px; color:var(--body); margin-top:10px; text-align:justify}
+  .figcap b{color:var(--ink)}
+  table.ex{width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0 14px}
+  table.ex th, table.ex td{border:1px solid var(--line2); padding:8px 11px; text-align:left; vertical-align:top}
+  table.ex th{background:#f4f1e6; color:var(--ink); font-weight:700; white-space:nowrap}
+  .qbox{border:1.5px solid var(--sky); background:#eef5fa; padding:14px 16px; margin:14px 0; break-inside:avoid}
+  .qbox .q{font-size:16.5px; font-weight:700; color:var(--ink); margin-bottom:6px}
+  .qbox p{font-size:13.5px; margin:0}
+  .gbox{border:1.5px solid var(--teal); background:#ecf6f2; padding:14px 16px; margin:14px 0; break-inside:avoid}
+  .gbox .q{font-size:16px; font-weight:700; color:#14594f; margin-bottom:6px}
+  .gbox p{font-size:13.5px; margin:0}
+  footer{border-top:1px solid var(--line); margin-top:34px; padding-top:16px; text-align:center}
+  footer .links{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.2em}
+  footer .links a{color:var(--sky); text-decoration:none}
+  footer .links a:hover{text-decoration:underline}
+  footer .credit{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; color:var(--sub); margin-top:12px}
+  .badge{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500;
+    letter-spacing:.22em; color:var(--red); border:1.5px solid var(--red); background:#fdf0ec;
+    padding:5px 16px 4px; margin-top:18px}
+  .rbox{border:1.5px solid var(--red); background:#fdf0ec; padding:14px 16px; margin:14px 0; break-inside:avoid}
+  .rbox .q{font-size:16px; font-weight:700; color:var(--red); margin-bottom:6px}
+  .rbox p{font-size:13.5px; margin:0 0 8px}
+  .rbox p:last-child{margin-bottom:0}
+  .trybox{text-align:center; border:1px solid var(--line2); background:#fff; padding:26px 18px 22px; margin:6px 0}
+  .trybtn{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:16px; font-weight:500;
+    letter-spacing:.14em; color:#fff; background:var(--teal); border:1.5px solid #14594f;
+    padding:14px 38px; text-decoration:none}
+  .trybtn:hover{background:#14594f}
+  .trynote{font-size:12.5px; color:var(--sub); margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <div class="mast">
+    <span><b>KSAKEMI.COM</b> — SOFTWARE</span>
+    <span>AKEMI LABO · DECEMBER 2026</span>
+    <span>KYOTO — PARIS-SACLAY — LOS ANGELES</span>
+  </div>
+
+  <div class="titleblock">
+    <div class="group-en">Verification Integrity Engine</div>
+    <div><span class="badge">PUBLIC TEST VERSION</span></div>
+    <div class="papertitle">How far is an observed rate actually backed by evidence? The engine computes the range the true rate must lie in — given everything that was not observed, or could not be confirmed.</div>
+    <div class="authors">AKEMI LABO</div>
+    <div class="received">A RESEARCH DEMONSTRATION FOR EVALUATION SUPPORT IN CIVILIAN FIXED INSTALLATIONS · <a href="index.html" style="color:var(--sky)">BACK TO THE MAIN ARTICLE</a></div>
+  </div>
+
+  <div class="abstract">
+    <b class="lead">Abstract—</b>Reports say things like “80% observed”. But an observed rate is only as strong as the evidence behind it. Give the engine a planned set — the items that were supposed to be observed — and its observation records, and it computes three things together: the <i>observed rate</i>, the <i>coverage</i> (how much of the set was actually determined), and the <i>logical bounds</i>: the interval within which the true population rate must lie, once everything missing or unconfirmed is taken into account, with no assumptions about why records are missing. The same observed rate can rest on completely different evidence; the engine makes that difference visible, item by item, in a form that can be audited and attached to an evaluation report.
+  </div>
+
+  <div class="cols">
+
+    <h2>1. WHAT IT IS</h2>
+    <p>Every evaluation rests on records: inspections planned and performed, tests scheduled and run, observations logged and confirmed. In practice, some records are missing, some are marked unconfirmed, some cannot be interpreted, and some appear twice. A headline rate computed from the surviving records alone silently treats all of that as if it did not exist.</p>
+    <p>The Verification Integrity Engine does the opposite. It starts from the planned set, reconciles every item in it against the observation records, and reports not a single number but the honest range: the observed rate, the coverage, and the logical upper and lower bounds for the true rate. The width of that interval <i>is</i> the measure of how much the evidence is worth. Three built-in cases make the point at a glance: all three show the same observed rate of 80% — with coverage of 100%, 50% and 25%, and bounds of 80–80%, 40–90% and 20–95% respectively.</p>
+
+    <div class="qbox">
+      <div class="q">Same observed rate. Completely different evidence.</div>
+      <p>An observed rate of 80% can mean “fully determined, no room for doubt” — or “three quarters of the set was never determined at all”. The engine shows which one you are looking at.</p>
+    </div>
+
+    <h2>2. WHAT YOU CAN DO WITH THIS ENGINE</h2>
+    <p><b>Test how much an observed rate really proves.</b> Enter a planned set and its observation records. The engine computes the logical range within which the true population rate must lie, given everything that was not observed or could not be confirmed.</p>
+    <p><b>See evidence strength at a glance.</b> The observed rate, the coverage and the bounds are shown together, with the interval drawn to scale — so a headline figure can be checked against the evidence that actually stands behind it.</p>
+    <p><b>Audit every item in the set.</b> Each planned item is classified, and the breakdown is counted for you:</p>
+    <table class="ex">
+      <tr><th>Determined</th><td>A single, interpretable record fixes the item's value.</td></tr>
+      <tr><th>No record</th><td>The item was planned, but no observation record exists.</td></tr>
+      <tr><th>Explicitly unconfirmed</th><td>A record exists, but it is marked unconfirmed (“?” or blank).</td></tr>
+      <tr><th>Uninterpretable</th><td>A record exists, but its value cannot be interpreted.</td></tr>
+      <tr><th>Duplicated</th><td>The item appears on multiple rows — counted as undetermined, whether the values agree or conflict.</td></tr>
+    </table>
+    <p><b>Run what-if checks.</b> Add the records you could still collect and re-run: the interval narrows on screen, showing how much each additional observation is worth before you spend effort collecting it.</p>
+    <p><b>Export the reconciliation.</b> Download a CSV of the per-item classification and the summary, ready to attach to an evaluation report or a quality file.</p>
+    <p><b>Your data is not kept.</b> The computation runs on the server. What you submit is processed for the computation only and is not stored.</p>
+
+    <div class="spanall">
+      <div class="trybox">
+        <a class="trybtn" href="https://muse.ai/s/jian-zheng-wan-quan-xing-c8618522-pb6xydxfxvxkbxmxt/rO3UWMfJVbfQYgUlYwAsvX6eKZmoE9g7gp_EePcL__8">OPEN THE TEST VERSION →</a>
+        <div class="trynote">FREE FOR EVALUATION · NO ACCOUNT REQUIRED · PLEASE USE FICTITIOUS IDs ONLY (E.G. S-001) — DO NOT ENTER REAL DATA</div>
+      </div>
+    </div>
+
+    <h2>3. WHAT IT DOES NOT DO</h2>
+    <div class="rbox">
+      <div class="q">Please read — scope and limits</div>
+      <p>This is a <b>research demonstration</b> for evaluation support, assuming <b>civilian fixed installations</b>. The built-in cases use <b>synthetic data only</b>.</p>
+      <p>The bounds are <b>logical bounds, not statistical confidence intervals</b>: they follow from the records alone, under no assumption about why records are missing.</p>
+      <p>The engine <b>does not judge whether an individual observation is genuine or accurate</b>, and it <b>does not estimate or guarantee the safety or performance of any real equipment</b> — including the safety of drone control. It is <b>not a control, diagnostic, or certification tool</b>.</p>
+    </div>
+    <p>What the engine establishes is narrower, and exactly for that reason dependable: given a planned set and the records that survive, here is the range within which the true rate must lie — and here, item by item, is where the evidence is thin. Judging what to do about that remains, as it should, with the evaluator.</p>
+
+    <h2>4. AVAILABILITY AND INQUIRIES</h2>
+    <p>The public test version is <b>free for evaluation</b>. A commercial release, with pricing, will follow. Organisations interested in an evaluation engagement, or in licensing the engine for larger-scale processing, are welcome to get in touch via the <a href="contact.html" style="color:var(--sky)">contact page</a>.</p>
+
+  </div>
+
+  <footer>
+    <div class="links"><a href="index.html">← MAIN ARTICLE (VOL. 1, NO. 1)</a> &nbsp;·&nbsp; <a href="control.html">SUPPLEMENTARY ARTICLE — BEYOND THE SCREEN THERE IS CONTROL</a> &nbsp;·&nbsp; <a href="contact.html">CONTACT</a></div>
+    <div class="credit">© 2026 K'S SYSTEM INC. × AKEMI LABO INC. — KSAKEMI.COM</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
