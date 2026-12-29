@@ -314,7 +314,7 @@
     <div class="spanall">
       <div class="figbox">
         <svg viewBox="0 0 1040 320" role="img" aria-label="Bar chart: recorded failure rates understate the true rate by 2.03 to 4.23 times">
-          <text x="10" y="26" fill="#55648a" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">RECORDED FAILURE RATE ÷ TRUE RATE — UNDERSTATEMENT FACTOR (×)</text>
+          <text x="10" y="26" fill="#55648a" font-size="12.5" font-family="IBM Plex Mono, monospace" letter-spacing="2">TRUE FAILURE RATE ÷ RECORDED RATE — UNDERSTATEMENT FACTOR (×)</text>
           <line x1="90" y1="211" x2="1010" y2="211" stroke="#b23a26" stroke-width="1.2" stroke-dasharray="6 4"/>
           <line x1="90" y1="162" x2="1010" y2="162" stroke="#dbe2ec" stroke-width="1"/>
           <line x1="90" y1="113" x2="1010" y2="113" stroke="#dbe2ec" stroke-width="1"/>
@@ -323,7 +323,8 @@
           <text x="78" y="166" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">2.0</text>
           <text x="78" y="117" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">3.0</text>
           <text x="78" y="68" fill="#55648a" font-size="12" font-family="IBM Plex Mono, monospace" text-anchor="end">4.0</text>
-          <text x="1020" y="200" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="end">1.0 = NO UNDERSTATEMENT</text>
+          <text x="1036" y="188" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="end">1.0 = NO</text>
+          <text x="1036" y="203" fill="#b23a26" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="end">UNDERSTATEMENT</text>
           <rect x="170" y="161" width="120" height="99" fill="#2f6f9f"/>
           <rect x="380" y="64" width="120" height="196" fill="#2f6f9f"/>
           <rect x="590" y="155" width="120" height="105" fill="#2f6f9f"/>
@@ -337,8 +338,12 @@
           <text x="440" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION B</text>
           <text x="650" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION C</text>
           <text x="860" y="288" fill="#2b3a55" font-size="13" font-family="IBM Plex Mono, monospace" text-anchor="middle">CONDITION D</text>
+          <text x="230" y="306" fill="#55648a" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">BASELINE</text>
+          <text x="440" y="306" fill="#55648a" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">SELECTIVE MISSINGNESS</text>
+          <text x="650" y="306" fill="#55648a" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">COMMON-CAUSE FAILURE</text>
+          <text x="860" y="306" fill="#55648a" font-size="11" font-family="IBM Plex Mono, monospace" text-anchor="middle">COMMON-CAUSE + SELECTIVE</text>
         </svg>
-        <div class="figcap"><b>Fig. 3.</b> How far the recorded failure rate understates the true rate under selective missingness, by condition (simulation: 200,000 events, 30 runs). Under such missingness the true rate is not uniquely identifiable from the surviving logs alone — the gap cannot be closed by better statistics on the same records, only by an independent record.</div>
+        <div class="figcap"><b>Fig. 3.</b> How far the recorded failure rate understates the true rate, by condition (simulation: 200,000 events, 30 runs): (A) baseline; (B) selective missingness; (C) common-cause failure; (D) both. In A and C, standard statistical correction, given the known population composition, recovers essentially the whole true rate. In B and D, where missingness is selective, it recovers only about 54%, and the true rate is not uniquely identifiable from the surviving logs alone — there the gap cannot be closed by better statistics on the same records, only by independent information from outside them.</div>
       </div>
     </div>
 
