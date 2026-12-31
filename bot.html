@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AKEMI LABO — AI質問bot / AI Q&amp;A Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #ffffff;
+        --page: #f2f4f6;
+        --panel: #ffffff;
+        --panel-2: #eef2f5;
+        --ink: #17242f;
+        --ink-2: #4b5b68;
+        --line: #d7dfe5;
+        --accent: #14486b;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3edf4;
+        --user-bubble: #14486b;
+        --user-ink: #ffffff;
+        --bot-bubble: #f4f7f9;
+        --warn-bg: #fdf3d7;
+        --warn-line: #e3c56a;
+        --warn-ink: #5c4a08;
+        --focus: #b7791f;
+        --shadow: 0 10px 30px rgba(23, 36, 47, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #10181f;
+          --page: #0b1116;
+          --panel: #131e27;
+          --panel-2: #1a2833;
+          --ink: #e8eef2;
+          --ink-2: #a7b6c1;
+          --line: #2c3d4a;
+          --accent: #7db8dd;
+          --accent-ink: #0d1a24;
+          --accent-soft: #1d3446;
+          --user-bubble: #7db8dd;
+          --user-ink: #0d1a24;
+          --bot-bubble: #1a2833;
+          --warn-bg: #38300f;
+          --warn-line: #8a7420;
+          --warn-ink: #f0dfa0;
+          --focus: #e3c56a;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+        background: var(--page);
+        color: var(--ink);
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { min-height: 2.75rem; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 28px; }
+
+      /* ---------- Header ---------- */
+      header.site-head { padding: 10px 2px 16px; }
+      .brand-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .brand { font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: 0.22em; font-size: 0.85rem; color: var(--accent); }
+      .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
+      .lang-toggle button {
+        border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+        padding: 8px 18px; font-size: 0.9rem; font-weight: 600; min-height: 2.75rem;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+      h1 { font-size: clamp(1.45rem, 4.5vw, 2rem); line-height: 1.35; margin: 10px 0 2px; font-weight: 700; }
+      .title-alt { color: var(--ink-2); font-size: 0.95rem; margin: 0 0 6px; }
+      .head-sub { color: var(--ink-2); font-size: 0.95rem; margin: 4px 0 0; max-width: 42em; }
+
+      .proto-note {
+        display: flex; gap: 10px; align-items: flex-start;
+        background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+        border-radius: 10px; padding: 10px 14px; margin: 14px 0 18px; font-size: 0.92rem;
+      }
+      .proto-note svg { flex: 0 0 auto; margin-top: 3px; }
+      .proto-note strong { font-weight: 700; }
+
+      /* ---------- Chat card ---------- */
+      .chat-card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+      }
+      .chat-status {
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 16px; border-bottom: 1px solid var(--line);
+        font-size: 0.85rem; color: var(--ink-2); background: var(--panel);
+      }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: #2e9e6b; flex: 0 0 auto; }
+      .chat-status .mono { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; letter-spacing: 0.04em; }
+
+      .messages {
+        padding: 18px 16px 8px; overflow-y: auto; height: min(52vh, 520px); min-height: 300px;
+        display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) { .messages { scroll-behavior: auto; } }
+      .msg { display: flex; gap: 10px; max-width: 100%; }
+      .msg .avatar {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 500;
+      }
+      .msg.bot .avatar { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); }
+      .msg.user { flex-direction: row-reverse; }
+      .msg.user .avatar { background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line); }
+      .bubble {
+        padding: 10px 14px; border-radius: 14px; font-size: 0.97rem; white-space: normal;
+        overflow-wrap: anywhere; max-width: min(620px, 82%);
+      }
+      .msg.bot .bubble { background: var(--bot-bubble); border: 1px solid var(--line); border-top-left-radius: 4px; }
+      .msg.user .bubble { background: var(--user-bubble); color: var(--user-ink); border-top-right-radius: 4px; }
+      .bubble p { margin: 0 0 0.55em; }
+      .bubble p:last-child { margin-bottom: 0; }
+      .bubble ul { margin: 0.3em 0 0.6em; padding-left: 1.2em; }
+      .bubble li { margin: 0.15em 0; }
+      .bubble a { color: var(--accent); font-weight: 600; }
+      .msg.user .bubble a { color: inherit; }
+      .bubble .price-line { font-variant-numeric: tabular-nums; }
+      .typing { display: inline-flex; gap: 5px; padding: 4px 2px; vertical-align: middle; }
+      .thinking-label { margin-left: 8px; font-size: 0.85rem; color: var(--ink-2); vertical-align: middle; }
+      .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); opacity: 0.35; animation: blink 1.1s infinite; }
+      .typing span:nth-child(2) { animation-delay: 0.18s; }
+      .typing span:nth-child(3) { animation-delay: 0.36s; }
+      @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 0.9; } }
+      @media (prefers-reduced-motion: reduce) { .typing span { animation: none; opacity: 0.6; } }
+
+      /* ---------- Chips & composer ---------- */
+      .chips-zone { padding: 10px 16px 4px; border-top: 1px solid var(--line); }
+      .chips-label { font-size: 0.82rem; color: var(--ink-2); margin: 0 0 8px; font-weight: 600; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        border: 1px solid var(--accent); color: var(--accent); background: var(--panel);
+        border-radius: 999px; padding: 8px 14px; font-size: 0.88rem; cursor: pointer; min-height: 2.75rem;
+      }
+      .chip:hover { background: var(--accent-soft); }
+      form.composer { display: flex; gap: 8px; padding: 12px 16px 16px; align-items: stretch; }
+      form.composer input[type="text"] {
+        flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 14px; background: var(--paper); color: var(--ink); font-size: 1rem; min-height: 2.75rem;
+      }
+      form.composer button[type="submit"] {
+        border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+        padding: 10px 22px; font-weight: 700; cursor: pointer; min-height: 2.75rem; flex: 0 0 auto;
+      }
+      form.composer button[type="submit"]:disabled { opacity: 0.55; cursor: default; }
+
+      footer.page-foot { margin-top: 18px; color: var(--ink-2); font-size: 0.88rem; text-align: center; }
+      footer.page-foot .rule-note { font-weight: 600; color: var(--ink); }
+      footer.page-foot p { margin: 4px 0; }
+
+      @media (max-width: 560px) {
+        .wrap { padding: 14px 10px 22px; }
+        .messages { height: 50vh; min-height: 280px; padding: 14px 10px 6px; }
+        .bubble { max-width: 86%; }
+        form.composer { padding: 10px 10px 12px; }
+        .chips-zone { padding: 10px 10px 2px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-head">
+        <div class="brand-row">
+          <span class="brand">AKEMI&nbsp;LABO</span>
+          <div class="lang-toggle" role="group" aria-label="Language / 言語">
+            <button type="button" id="lang-ja" aria-pressed="true">日本語</button>
+            <button type="button" id="lang-en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <h1 id="page-title">AI質問bot</h1>
+        <p class="title-alt" id="page-title-alt">AI Q&amp;A Bot</p>
+        <p class="head-sub" id="head-sub">AKEMI LABOの製品・サービスについて、公開資料の範囲でお答えする質問botです。下の候補から選ぶか、自由に質問を入力してください。</p>
+      </header>
+
+      <div class="proto-note" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg>
+        <span id="proto-note-text"><strong>公開資料の範囲でお答えします。</strong>このbotは、AKEMI LABOが公開している承認済み資料に基づいて回答します。公開資料にない内容については「分かりません」とお答えし、お問い合わせ先（info@ksakemi.com）をご案内します。個人情報は入力しないでください。</span>
+      </div>
+
+      <section class="chat-card" aria-label="Chat">
+        <div class="chat-status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text">AKEMI LABO AI質問bot</span>
+          <span class="mono" id="status-mode">ksakemi.com</span>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="chips-zone">
+          <p class="chips-label" id="chips-label">よくある質問（タップで送信）</p>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <form class="composer" id="composer">
+          <input type="text" id="input" autocomplete="off" maxlength="500"
+                 placeholder="質問を入力してください" aria-label="質問を入力してください" />
+          <button type="submit" id="send-btn">送信</button>
+        </form>
+      </section>
+
+      <footer class="page-foot">
+        <p class="rule-note">本botは承認済み資料の範囲でのみ回答します / This bot answers only from approved materials.</p>
+        <p id="foot-sub">AKEMI LABO株式会社 — ksakemi.com AI質問bot</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ================= UI text ================= */
+        var UI = {
+          ja: {
+            htmlLang: "ja",
+            title: "AI質問bot",
+            titleAlt: "AI Q&A Bot",
+            headSub: "AKEMI LABOの製品・サービスについて、公開資料の範囲でお答えする質問botです。下の候補から選ぶか、自由に質問を入力してください。",
+            protoNote: "<strong>公開資料の範囲でお答えします。</strong>このbotは、AKEMI LABOが公開している承認済み資料に基づいて回答します。公開資料にない内容については「分かりません」とお答えし、お問い合わせ先（info@ksakemi.com）をご案内します。個人情報は入力しないでください。",
+            status: "AKEMI LABO AI質問bot",
+            chipsLabel: "よくある質問（タップで送信）",
+            placeholder: "質問を入力してください",
+            send: "送信",
+            thinking: "考え中…",
+            footSub: "AKEMI LABO株式会社 — ksakemi.com AI質問bot",
+            chips: [
+              "検証完全性エンジンとは？",
+              "価格を教えてください",
+              "購入方法は？",
+              "信号完全性エンジンとは？",
+              "会社について",
+              "問い合わせ先は？"
+            ],
+            welcome: "こんにちは。AKEMI LABOのAI質問botです。検証完全性エンジン、信号完全性エンジン、価格、購入方法、会社について、公開資料の範囲でお答えします。分からないことは分からないとお答えし、問い合わせ先をご案内します。"
+          },
+          en: {
+            htmlLang: "en",
+            title: "AI Q&A Bot",
+            titleAlt: "AI質問bot",
+            headSub: "This Q&A bot answers questions about AKEMI LABO's products and services, based on our published materials. Pick a suggested question below, or type your own question.",
+            protoNote: "<strong>Answers are based on published materials.</strong> This bot answers from AKEMI LABO's approved published materials. For anything outside those materials, it will say it doesn't know and direct you to info@ksakemi.com. Please do not enter personal information.",
+            status: "AKEMI LABO AI Q&A Bot",
+            chipsLabel: "Suggested questions (tap to send)",
+            placeholder: "Type your question",
+            send: "Send",
+            thinking: "Thinking…",
+            footSub: "AKEMI LABO Co., Ltd. — ksakemi.com AI Q&A Bot",
+            chips: [
+              "What is the Verification Integrity Engine?",
+              "What are the prices?",
+              "How can I buy it?",
+              "What is the Signal Integrity Engine?",
+              "About the company",
+              "How do I contact you?"
+            ],
+            welcome: "Hello. I am the AKEMI LABO AI Q&A bot. I can answer questions about the Verification Integrity Engine, the Signal Integrity Engine, prices, how to buy, and the company, within our published materials. If I don't know something, I will say so and give you our contact address."
+          }
+        };
+
+        /* ================= Answers (approved knowledge only) ================= */
+        var ANSWERS = {
+          ja: {
+            refusal: "公開している製品の範囲でお答えします。その内容についてはお答えできません。詳しくは info@ksakemi.com へお問い合わせください。",
+            fallback: "分かりません。公開資料の範囲ではお答えできません。詳しくは info@ksakemi.com へお問い合わせください。",
+            safety: "いいえ、このエンジンは安全を保証するものではありません。検証完全性エンジンは、記録から読み取れる検出率・発生率について論理的な上下限を計算する検証・解析のための道具で、機器を制御するものでもありません。結果は上下限であり、安全の保証ではありません。",
+            discount: "価格は価格表のとおりで、値引きや個別条件のご相談はこのbotでは承れません。個別のご相談は info@ksakemi.com へお問い合わせください。",
+            verification:
+              "検証完全性エンジン（Verification Integrity Engine）は、計画した対象の集合と観測記録をもとに、真の検出率・発生率の論理的な上限と下限を計算するエンジンです。記録された率は真の率を過小に示すことがあり、選択的な欠落がある場合、真の率はログだけからは一意に決まりません。結果は信頼区間ではなく論理的な上下限です。\n無料の公開テスト版（v0.3、サーバー側実行）が https://ksakemi.com/engine.html で利用できます。検証・解析のための道具であり、機器を制御するものではありません。",
+            signal:
+              "信号完全性エンジン（Signal Integrity Engine）は、記録された信号・波形を解析し、欠落している区間や判定できない区間がどこにあり、情報を追加することでそれがどう減るかを示すエンジンです。検証完全性エンジンと同じく、検証・解析のための道具であり、機器を制御するものではありません。公開範囲を超える詳細は info@ksakemi.com へお問い合わせください。",
+            prices:
+              "価格は次のとおりです（すべて税別、2026年12月30日決定）。\n・有料評価（POC）：¥300,000／US$7,500（1案件ごと）\n・月額アクセス：¥50,000／US$750（1社・月額）。年払いは ¥500,000／US$7,500\n・API従量：¥2,500／US$25（計算1回ごと）\n・OEM／SDKライセンス：¥3,000,000／US$25,000（年額）\n個別のお見積りは info@ksakemi.com へお問い合わせください。",
+            buy:
+              "月額アクセスはStripeによるカード決済・サブスクリプションで、有料評価（POC）などの案件型は請求書と銀行振込が基本です。OEM／SDKライセンスは個別契約となります。お申し込みや個別のお見積りは info@ksakemi.com へお問い合わせください。",
+            company:
+              "AKEMI LABO株式会社（AKEMI LABO Co., Ltd.）は名古屋に本店を置き、K's System Inc. とともに K's System Group を構成します。安全に関わるシステムのための、独立した完全性（インテグリティ）の検証レイヤーを開発しています。代表取締役は高橋研美です。",
+            contact:
+              "お問い合わせは info@ksakemi.com へメールでお願いいたします。このbotでお答えできない内容も、メールでお受けします。",
+            greeting:
+              "こんにちは。検証完全性エンジン、信号完全性エンジン、価格、購入方法、会社について、公開資料の範囲でお答えします。下の候補から選ぶか、質問を入力してください。",
+            thanks:
+              "ありがとうございます。他にご質問があれば、公開資料の範囲でお答えします。詳しいご相談は info@ksakemi.com へお問い合わせください。"
+          },
+          en: {
+            refusal: "I can only answer within our published product range, and I can't comment on that. For details, please contact info@ksakemi.com.",
+            fallback: "I don't know. I can't answer that from our published materials. For details, please contact info@ksakemi.com.",
+            safety: "No — the engine does not guarantee safety. The Verification Integrity Engine is a verification and analysis tool that computes logical upper and lower bounds on detection and occurrence rates from records; it does not control equipment. Its results are logical bounds, not a safety guarantee.",
+            discount: "Prices are as listed in the price table, and I can't negotiate discounts or special terms here. For individual arrangements, please contact info@ksakemi.com.",
+            verification:
+              "The Verification Integrity Engine takes a planned set of targets and a set of observation records, and computes logical upper and lower bounds on the true detection or occurrence rate. Recorded rates can understate the true rate, and under selective missingness the true rate is not uniquely identifiable from logs alone. The results are logical bounds, not confidence intervals.\nA free public test version (v0.3, server-side execution) is available at https://ksakemi.com/engine.html. It is a verification and analysis tool; it does not control equipment.",
+            signal:
+              "The Signal Integrity Engine analyses recorded signals and waveforms to show where missing or undetermined windows are, and how adding information reduces them. Like the Verification Integrity Engine, it is a verification and analysis tool and does not control equipment. For anything beyond the published information, please contact info@ksakemi.com.",
+            prices:
+              "Our prices are as follows (excluding tax; decided 30 December 2026).\n• Paid evaluation (POC): ¥300,000 / US$7,500 per engagement\n• Monthly access: ¥50,000 / US$750 per company per month; annual prepay ¥500,000 / US$7,500\n• API: ¥2,500 / US$25 per run\n• OEM / SDK licence: ¥3,000,000 / US$25,000 per year\nFor an individual quotation, please contact info@ksakemi.com.",
+            buy:
+              "Monthly access is paid by card or subscription through Stripe. Engagement-based work such as a paid evaluation (POC) is normally handled by invoice and bank transfer, and OEM / SDK licences are under individual contracts. To apply or request a quotation, please contact info@ksakemi.com.",
+            company:
+              "AKEMI LABO Co., Ltd. is headquartered in Nagoya, Japan, and forms the K's System Group together with K's System Inc. It develops an independent integrity layer for safety-critical systems. Its representative director is Akemi Takahashi.",
+            contact:
+              "Please contact us by email at info@ksakemi.com. Questions this bot cannot answer are also welcome by email.",
+            greeting:
+              "Hello. I can answer questions about the Verification Integrity Engine, the Signal Integrity Engine, prices, how to buy, and the company, within our published materials. Pick a suggested question below, or type your own.",
+            thanks:
+              "Thank you. If you have another question, I will answer within our published materials. For detailed enquiries, please contact info@ksakemi.com."
+          }
+        };
+
+        /* ================= Intent matching =================
+           Priority: 1 unpublished-product refusal, 2 safety guarantee,
+           3 discount/special terms, then ordinary FAQ intents, else fallback. */
+        function has(text, patterns) {
+          for (var i = 0; i < patterns.length; i++) {
+            if (patterns[i].test(text)) return true;
+          }
+          return false;
+        }
+
+        var RE = {
+          unpublished: [
+            /\bcie\b/i, /charging integrity/i, /st[- ]?bind/i,
+            /充電/, /ドローン/, /drone/i, /ロボット/, /\brobot/i,
+            /operation[- ]log/i, /運用ログ/, /操縦ログ/, /飛行ログ/, /動作ログ/,
+            /未公開/, /unpublished/i, /非公開の製品/, /hidden product/i, /secret product/i
+          ],
+          safety: [
+            /保証/, /安全にな/, /安全を(保証|約束)/, /安全です(か|ね)/, /事故.{0,6}(防|起きな)/,
+            /guarantee/i, /make.{0,20}safe/i, /prevent.{0,20}accident/i, /is it safe/i, /ensure safety/i
+          ],
+          discount: [
+            /値引/, /割引/, /安く(して|な)/, /まけ(て|る)/, /特別.{0,4}条件/,
+            /discount/i, /cheaper/i, /special terms/i, /lower the price/i, /price cut/i
+          ],
+          signal: [
+            /信号完全性/, /signal integrity/i, /\bsie\b/i, /波形/, /waveform/i, /信号.{0,4}エンジン/
+          ],
+          prices: [
+            /価格/, /料金/, /いくら/, /費用/, /値段/,
+            /\bprice/i, /\bprices\b/i, /\bcost/i, /how much/i
+          ],
+          buy: [
+            /購入/, /買(い|う|え)/, /申し込/, /申込/, /支払/, /決済/, /契約/,
+            /how can i buy/i, /how to buy/i, /\bpurchase/i, /\border\b/i, /\bpayment/i, /\bsubscribe/i, /sign up/i
+          ],
+          verification: [
+            /検証完全性/, /verification integrity/i, /\bvie\b/i, /検出率/, /発生率/,
+            /上下限/, /論理的.{0,4}(上限|下限|上下限)/, /\bbounds?\b/i, /identifiab/i, /識別/,
+            /エンジンとは/, /what is the engine/i, /テスト版/, /test version/i, /無料/, /\bfree\b/i,
+            /使い方/, /how to use/i, /engine\.html/i
+          ],
+          company: [
+            /会社/, /\bcompany\b/i, /\babout\b/i, /代表/, /所在地/, /本店/, /グループ/,
+            /who (are|is)/i, /akemi labo とは/i, /where.{0,20}(located|based)/i
+          ],
+          contact: [
+            /問い合わせ/, /連絡/, /メール/, /電話/,
+            /\bcontact\b/i, /\bemail\b/i, /\bphone\b/i, /reach (you|akemi)/i
+          ],
+          greeting: [
+            /^(こんにちは|こんばんは|おはよう)/, /^(hello|hi|hey)\b/i
+          ],
+          thanks: [
+            /ありがとう/, /thank/i
+          ]
+        };
+
+        function detectLang(text, uiLang) {
+          if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) return "ja";
+          if (/[A-Za-z]/.test(text)) return "en";
+          return uiLang;
+        }
+
+        function answerFor(text, uiLang) {
+          var lang = detectLang(text, uiLang);
+          var A = ANSWERS[lang];
+          var t = " " + text + " ";
+          if (has(t, RE.unpublished)) return A.refusal;
+          if (has(t, RE.safety)) return A.safety;
+          if (has(t, RE.discount)) return A.discount;
+          if (has(t, RE.signal)) return A.signal;
+          if (has(t, RE.prices)) return A.prices;
+          if (has(t, RE.buy)) return A.buy;
+          if (has(t, RE.verification)) return A.verification;
+          if (has(t, RE.company)) return A.company;
+          if (has(t, RE.contact)) return A.contact;
+          if (has(t, RE.greeting)) return A.greeting;
+          if (has(t, RE.thanks)) return A.thanks;
+          return A.fallback;
+        }
+
+        /* ================= Chat UI ================= */
+        var uiLang = "ja";
+        var started = false;
+        var messagesEl = document.getElementById("messages");
+        var inputEl = document.getElementById("input");
+        var formEl = document.getElementById("composer");
+        var chipsEl = document.getElementById("chips");
+        var sendBtn = document.getElementById("send-btn");
+        var welcomeEl = null;
+
+        function scrollToBottom() {
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function fillBubble(bubble, text) {
+          bubble.textContent = "";
+          var paras = text.split("\n");
+          var list = null;
+          paras.forEach(function (line) {
+            if (/^[・•]\s/.test(line)) {
+              if (!list) {
+                list = document.createElement("ul");
+                bubble.appendChild(list);
+              }
+              var li = document.createElement("li");
+              li.className = "price-line";
+              li.textContent = line.replace(/^[・•]\s/, "");
+              list.appendChild(li);
+            } else {
+              list = null;
+              var p = document.createElement("p");
+              // Make the engine URL a real link.
+              var url = "https://ksakemi.com/engine.html";
+              var idx = line.indexOf(url);
+              if (idx >= 0) {
+                p.appendChild(document.createTextNode(line.slice(0, idx)));
+                var a = document.createElement("a");
+                a.href = url; a.target = "_blank"; a.rel = "noopener";
+                a.textContent = "ksakemi.com/engine.html";
+                p.appendChild(a);
+                p.appendChild(document.createTextNode(line.slice(idx + url.length)));
+              } else {
+                p.textContent = line;
+              }
+              bubble.appendChild(p);
+            }
+          });
+        }
+
+        function addMessage(role, text) {
+          var row = document.createElement("div");
+          row.className = "msg " + role;
+          var avatar = document.createElement("div");
+          avatar.className = "avatar";
+          avatar.setAttribute("aria-hidden", "true");
+          if (role === "bot") {
+            avatar.textContent = "AI";
+          } else {
+            avatar.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+          }
+          var bubble = document.createElement("div");
+          bubble.className = "bubble";
+          fillBubble(bubble, text);
+          row.appendChild(avatar);
+          row.appendChild(bubble);
+          messagesEl.appendChild(row);
+          scrollToBottom();
+          return row;
+        }
+
+        function showWelcome() {
+          if (welcomeEl) { welcomeEl.remove(); }
+          welcomeEl = addMessage("bot", UI[uiLang].welcome);
+        }
+
+        function renderChips() {
+          chipsEl.textContent = "";
+          UI[uiLang].chips.forEach(function (q) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.textContent = q;
+            b.addEventListener("click", function () { ask(q, true); });
+            chipsEl.appendChild(b);
+          });
+        }
+
+        function applyLang(lang) {
+          uiLang = lang;
+          var t = UI[lang];
+          document.documentElement.lang = t.htmlLang;
+          document.getElementById("page-title").textContent = t.title;
+          document.getElementById("page-title-alt").textContent = t.titleAlt;
+          document.getElementById("head-sub").textContent = t.headSub;
+          document.getElementById("proto-note-text").innerHTML = t.protoNote;
+          document.getElementById("status-text").textContent = t.status;
+          document.getElementById("chips-label").textContent = t.chipsLabel;
+          inputEl.placeholder = t.placeholder;
+          inputEl.setAttribute("aria-label", t.placeholder);
+          sendBtn.textContent = t.send;
+          document.getElementById("foot-sub").textContent = t.footSub;
+          document.getElementById("lang-ja").setAttribute("aria-pressed", lang === "ja" ? "true" : "false");
+          document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          renderChips();
+          if (!started) showWelcome();
+        }
+
+        /* ================= Relay (LLM) =================
+           Free-text questions go to the relay endpoint first. The relay
+           holds the API key; this page never sees it. On any error,
+           timeout, or non-200 response, fall back to the FAQ matching
+           in answerFor(). Chips always use the instant FAQ path. */
+        var RELAY_URL = "https://ksakemi-bot-relay.starmercure.workers.dev";
+        var RELAY_TIMEOUT_MS = 20000;
+        var historyLog = []; // {role, content} turns, most recent last
+
+        function recordTurn(role, content) {
+          historyLog.push({ role: role, content: content });
+          if (historyLog.length > 12) historyLog = historyLog.slice(-12);
+        }
+
+        function ask(text, fromChip) {
+          var q = (text || "").trim();
+          if (!q) return;
+          started = true;
+          addMessage("user", q);
+          inputEl.value = "";
+          sendBtn.disabled = true;
+
+          var typingRow = document.createElement("div");
+          typingRow.className = "msg bot";
+          var av = document.createElement("div");
+          av.className = "avatar"; av.setAttribute("aria-hidden", "true"); av.textContent = "AI";
+          var tb = document.createElement("div");
+          tb.className = "bubble";
+          tb.innerHTML = '<span class="typing" aria-hidden="true"><span></span><span></span><span></span></span>';
+          var thinkLabel = document.createElement("span");
+          thinkLabel.className = "thinking-label";
+          thinkLabel.textContent = UI[uiLang].thinking;
+          tb.appendChild(thinkLabel);
+          typingRow.appendChild(av); typingRow.appendChild(tb);
+          messagesEl.appendChild(typingRow);
+          scrollToBottom();
+
+          function finish(reply) {
+            typingRow.remove();
+            addMessage("bot", reply);
+            recordTurn("user", q);
+            recordTurn("assistant", reply);
+            sendBtn.disabled = false;
+            inputEl.focus();
+          }
+
+          if (fromChip) {
+            var faqReply = answerFor(q, uiLang);
+            window.setTimeout(function () { finish(faqReply); }, 420);
+            return;
+          }
+
+          var payload = { question: q, history: historyLog.slice(-6) };
+          var controller = ("AbortController" in window) ? new AbortController() : null;
+          var timer = controller
+            ? window.setTimeout(function () { controller.abort(); }, RELAY_TIMEOUT_MS)
+            : null;
+          fetch(RELAY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          }).then(function (res) {
+            if (timer) window.clearTimeout(timer);
+            if (!res.ok) throw new Error("relay status " + res.status);
+            return res.json();
+          }).then(function (data) {
+            if (data && typeof data.answer === "string" && data.answer.trim()) {
+              finish(data.answer);
+            } else {
+              finish(answerFor(q, uiLang));
+            }
+          }).catch(function () {
+            if (timer) window.clearTimeout(timer);
+            finish(answerFor(q, uiLang));
+          });
+        }
+
+        formEl.addEventListener("submit", function (e) {
+          e.preventDefault();
+          ask(inputEl.value);
+        });
+        document.getElementById("lang-ja").addEventListener("click", function () { applyLang("ja"); });
+        document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
+
+        applyLang("ja");
+        inputEl.focus();
+      })();
+    </script>
+  </body>
+</html>
